@@ -1,0 +1,896 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="TEMPER"><meta name="theme-color" content="#0c0f13"><title>TEMPER</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0f13;--c:#141921;--c2:#1c232d;--t:#e8edf3;--t2:#8b97a8;--a:#5b9bd5;--a2:#9cc3ec;--ac:#3a78b5;--al:rgba(91,155,213,.10);--b:#263040;--ok:#4caf7d;--w:#e0b04f;--bad:#d9625b}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg)}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--t);min-height:100vh;-webkit-tap-highlight-color:transparent;padding-bottom:84px;overflow-x:hidden;font-size:14px}
+h1,h2,.exn,.enl,.ss,.hk,summary,.nv button,.sb,.wk button,.sct{font-family:'Oswald',sans-serif;letter-spacing:1px}
+.ct{max-width:560px;margin:0 auto;padding:0 12px}
+.tb{position:sticky;top:0;z-index:50;background:rgba(12,15,19,.94);backdrop-filter:blur(10px);padding:13px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--b)}
+.tb h1{font-size:15px;letter-spacing:5px;color:var(--a2);flex:1;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .bk{background:none;border:none;color:var(--t);font-size:26px;line-height:1;padding:0 6px;cursor:pointer}
+.tb .ph{font-family:'Oswald';font-size:11px;color:var(--t2);background:var(--c2);padding:4px 9px;border-radius:2px}
+.wk{display:flex;gap:6px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}.wk::-webkit-scrollbar{display:none}
+.wk button{flex:0 0 auto;background:var(--c);border:1px solid var(--b);color:var(--t2);padding:8px 11px;border-radius:2px;font-size:13px;cursor:pointer}
+.wk button.dl{border-style:dashed}
+.wk button.on{background:var(--a);border-color:var(--a);color:#06121f;font-weight:600}
+.hero{background:linear-gradient(160deg,#0c0f13 0%,#16263a 50%,#0c0f13 100%);border:1px solid var(--b);border-left:3px solid var(--a);padding:18px 16px;margin:10px 0 12px;border-radius:2px}
+.hero.sm{padding:14px 14px}
+.hero h2{font-size:22px;text-transform:uppercase;letter-spacing:2px;background:linear-gradient(90deg,#cfe3f7,#5b9bd5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hk{font-size:11px;color:var(--t2);text-transform:uppercase;letter-spacing:3px;margin-bottom:4px}
+.hr{font-size:12px;color:var(--a2);margin-top:4px}
+.hero p{font-size:13px;color:var(--t2);line-height:1.55;margin-top:8px}
+.sc{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:var(--c);border:1px solid var(--b);border-left:3px solid var(--b);padding:13px 14px;margin-bottom:8px;border-radius:2px;color:var(--t);text-align:left;cursor:pointer}
+.sc.fin{border-left-color:var(--ok)}
+.sct{font-size:16px;text-transform:uppercase}
+.scs{font-size:12px;color:var(--t2);margin-top:2px}
+.scr{font-family:'Oswald';color:var(--a2);font-size:15px;white-space:nowrap}
+.sc.fin .scr{color:var(--ok)}
+.card{background:var(--c);border:1px solid var(--b);padding:13px;margin-bottom:10px;border-radius:2px}
+details.card>summary{cursor:pointer;text-transform:uppercase;font-size:13px;color:var(--a2);list-style:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:'+';float:right;color:var(--t2)}
+details[open].card>summary::after{content:'–'}
+details ol,details ul{margin:10px 0 2px 18px;color:var(--t2);font-size:13px;line-height:1.6}
+details li{margin-bottom:5px}
+details.warm{border-left:3px solid var(--w)}
+details.warm>summary{color:var(--w)}
+.card p{font-size:13px;line-height:1.55;margin-top:8px}
+.mu{color:var(--t2);font-size:12px}
+.v{color:var(--a2)}
+.exn{font-size:15px;text-transform:uppercase;color:var(--t)}
+.gl{display:inline-block;background:var(--a);color:#06121f;font-size:11px;padding:1px 6px;margin-right:7px;border-radius:2px;vertical-align:2px}
+.badge{font-size:9px;background:var(--w);color:#1a1206;padding:1px 5px;border-radius:2px;vertical-align:2px}
+.tag{font-size:9px;border:1px solid var(--b);color:var(--t2);padding:0 4px;border-radius:2px;vertical-align:2px}
+.exh{padding:4px 0 8px;border-bottom:1px dashed var(--b);margin-bottom:8px}
+.exm{font-size:12px;color:var(--a2);margin-top:3px}
+.cue{font-size:12px;color:var(--t2);margin-top:5px;line-height:1.45}
+.hint{font-size:12px;margin-top:6px;line-height:1.6;color:var(--t)}
+.ss{font-size:11px;color:var(--w);letter-spacing:2px;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:6px;margin:5px 0;flex-wrap:nowrap}
+.row.x{padding-left:10px}
+.rl{flex:1;font-size:12px;color:var(--t2);min-width:0}
+.in{width:64px;background:var(--c2);border:1px solid var(--b);color:var(--t);padding:9px 6px;border-radius:2px;font-size:15px;text-align:center;font-family:'Inter'}
+.in.sm{width:48px}.in.xs{width:38px;padding:8px 2px}.in.wide{width:120px}
+.in:focus{outline:none;border-color:var(--a)}
+.in::placeholder{color:#55606f}
+.sep{height:1px;background:var(--b);margin:8px 0}
+.bo{font-size:12px;margin:2px 0 6px}
+.ck{cursor:pointer}
+.ck input{display:none}
+.ck .box{width:26px;height:26px;border:1px solid var(--b);background:var(--c2);border-radius:2px;display:inline-flex;align-items:center;justify-content:center}
+.ck input:checked+.box{background:var(--a);border-color:var(--a)}
+.ck input:checked+.box::after{content:'✓';color:#06121f;font-weight:700}
+.nt{width:100%;min-height:42px;background:var(--c2);border:1px solid var(--b);color:var(--t);padding:8px;border-radius:2px;font-family:'Inter';font-size:13px;margin-top:8px;resize:vertical}
+.nt.big{min-height:70px}
+.note{background:var(--al);border:1px solid rgba(91,155,213,.25);color:var(--a2);font-size:12px;padding:9px 11px;margin-bottom:10px;border-radius:2px;line-height:1.5}
+.alert{background:rgba(217,98,91,.12);border:1px solid rgba(217,98,91,.4);color:#f0a39e;font-size:13px;padding:10px 12px;margin-bottom:10px;border-radius:2px;line-height:1.5}
+.warn{color:#f0a39e;font-size:12px;margin-top:6px}
+.card.en{border-left:3px solid var(--a)}
+.enl{font-size:16px;text-transform:uppercase;color:var(--a2)}
+.ent{font-size:14px;margin-top:6px;line-height:1.55}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.fl{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--t2)}
+.fl .in{width:100%}
+.frs{margin-top:10px}
+.frg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:5px}
+.fr{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--t2)}
+.fr .in{width:100%;padding:8px 2px;font-size:13px}
+.card.test{border-left:3px solid var(--ok)}
+.sb{display:block;width:100%;background:linear-gradient(90deg,var(--ac),var(--a));color:#06121f;border:none;font-size:15px;letter-spacing:2px;padding:15px;margin-top:10px;cursor:pointer;text-transform:uppercase;border-radius:2px;font-weight:600}
+.sb.alt{background:var(--c2);color:var(--a2);border:1px solid var(--b)}
+.nv{position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:rgba(12,15,19,.97);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom)}
+.nv button{flex:1;background:none;border:none;color:var(--t2);padding:14px 2px;font-size:12px;text-transform:uppercase;cursor:pointer}
+.nv button.on{color:var(--a2);box-shadow:inset 0 2px 0 var(--a)}
+.mode{font-size:12px;color:var(--t2);margin:6px 0 14px;line-height:1.5}
+.sw{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;cursor:pointer}
+.sw input{display:none}
+.sw span{width:38px;height:22px;background:var(--c2);border:1px solid var(--b);border-radius:11px;position:relative;flex:0 0 auto}
+.sw span::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--t2);transition:.15s}
+.sw input:checked+span{background:var(--ac)}
+.sw input:checked+span::after{left:18px;background:#fff}
+.bt{margin-top:8px}
+.bh,.br{display:grid;grid-template-columns:1.4fr 1fr 1fr .8fr;gap:6px;align-items:center;margin:5px 0}
+.bh span{font-size:11px;color:var(--t2);text-align:center}
+.br span:first-child{font-size:12px;color:var(--t2)}
+.br .in{width:100%;font-size:13px;padding:8px 3px}
+.br .v{font-size:12px;text-align:center}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin-top:8px;font-size:13px}
+.kv div{color:var(--t2)}
+.kv b{text-align:right;font-weight:500}
+.ckr{margin-top:12px}
+.ckr>span{font-size:13px}
+.pick{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:6px}
+.pick button{background:var(--c2);border:1px solid var(--b);color:var(--t2);padding:9px 0;border-radius:2px;font-size:13px;cursor:pointer}
+.pick button.lo{color:#c98a86}
+.pick button.on{background:var(--a);border-color:var(--a);color:#06121f;font-weight:700}
+.hist{display:flex;gap:8px;font-size:12px;color:var(--t2);padding:6px 0;border-bottom:1px solid var(--b);flex-wrap:wrap}
+.hist span:first-child{color:var(--t);width:42px}
+.hist.bad span:first-child{color:var(--bad)}
+.rule{margin-top:10px}.rule b{font-size:13px}.rule p{color:var(--t2);margin-top:3px}
+.ov{margin-top:8px}
+.ovr{display:grid;grid-template-columns:52px 1fr;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--b);font-size:12px}
+.ovr .mu{grid-column:2}
+.toast,.flash{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--a);color:#06121f;padding:10px 16px;border-radius:2px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:99;white-space:nowrap}
+.toast.on,.flash{opacity:1}
+@media(max-width:380px){.in{width:56px}.in.sm{width:42px}.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div id="app"></div>
+<script>
+/* ===================== TEMPER · DONNÉES DU PROGRAMME (HYBRID 2.0) ===================== */
+function X(id, name, o){ return Object.assign({id:id, name:name, k:'poly', log:'sets'}, o||{}); }
+
+/* --- Échauffements (tokens : [[P:a:b]] allure R5, [[F:a:b]] % FTP, [[S:a:b]] split R2K) --- */
+var WARM = {
+  muscu: {t:'Échauffement muscu', d:'≈ 8–10 min', steps:[
+    '5 min de rameur ou de vélo.',
+    'Mobilité hanches et épaules.',
+    '3 à 4 séries de montée en charge sur le premier exercice.' ]},
+  sprint: {t:'Échauffement « sprints & plyo »', d:'≈ 15 min', steps:[
+    '8 min de footing léger.',
+    'Mobilité dynamique : 10 balancements de jambe avant-arrière et latéraux par jambe, 5 fentes avec rotation du buste par côté.',
+    'Éducatifs 2 × 20 m : montées de genoux, A-skip, B-skip, talons-fesses rapides.',
+    '3 accélérations de 30 m à 60 %, 75 % puis 90 % de ta vitesse max, retour en marchant.',
+    'Plyo de mise en route : 10 pogo jumps. Puis sprints.',
+    'Avant le squat : 3 à 4 séries de montée en charge.' ]},
+  runq: {t:'Échauffement « course qualité »', d:'≈ 25 min', steps:[
+    '12–15 min de footing progressif : les premières minutes très lentes, les dernières en zone 2 à [[P:75:90]].',
+    '1 à 2 min de pause : boire, respirer.',
+    'Éducatifs, 2 × 20 m chacun, retour en marchant : montées de genoux, talons-fesses, A-skip (montée de genou sautillée), pas chassés, jambes tendues (griffés).',
+    '3 à 4 lignes droites de 80 m, de plus en plus vite ; la dernière à l’allure de la séance. Retour en marchant.',
+    '1 à 2 min de marche, puis départ de la séance.',
+    'Après : 10 min de footing très lent + 5 min de marche.' ],
+    note:'Séance seuil ou tempo : 2 lignes droites suffisent. Séance VO2max ou test : les 4.'},
+  bike: {t:'Échauffement vélo', d:'10 à 15 min', steps:[
+    '5 min en Z1 à [[F:45:55]], cadence 85–90.',
+    '5 min en Z2 à [[F:60:70]].',
+    'Séance FTP ou VO2 : ajoute 3 × 1 min à [[F:95:100]], récup 1 min en Z1, puis 2 min très facile avant la séance.',
+    'Séance Z2 : les 10 min progressives suffisent, la séance commence directement.',
+    'Après : 5 à 10 min en Z1, cadence haute et relâchée.' ]},
+  erg: {t:'Échauffement ergomètre (Engine)', d:'≈ 6 min', steps:[
+    '4 min progressives, de très facile à [[S:16:20]].',
+    '3 × 10 coups plus puissants, récup 30 s.',
+    '1 min facile, puis séance. Le haut du corps est déjà chaud après la muscu.',
+    'Après : 3 min très faciles.' ]},
+  easy: {t:'Mise en route', d:'', steps:[
+    'Pas d’échauffement spécifique : les 5 à 10 premières minutes très lentes, puis zone 2.' ]},
+  ftp: {t:'Échauffement du test FTP', d:'15 min', steps:[
+    '8 min progressives (de très facile à « modéré »).',
+    '3 × 1 min à haute cadence (≈ 110 tours/min), récup 1 min facile.',
+    '2 × 1 min dur (effort que tu pourrais tenir 5 min), récup 2 min.',
+    '3 min très facile.' ]},
+  row2k: {t:'Échauffement du test 2 000 m', d:'10 min', steps:[
+    '6 min progressives.',
+    '3 × 20 coups plus rapides (récup 1 min).',
+    '2 min facile.' ]}
+};
+
+/* --- Protocoles des tests --- */
+var PROTO = {
+  rm5: ['Échauffement général : 5 min de rameur ou vélo, mobilité hanches et épaules.',
+    'Montée en charge : barre vide × 10 → 40 % × 8 → 60 % × 5 → 75 % × 3 → 85 % × 1 (en % de ta charge estimée), 1 à 2 min de repos entre chaque.',
+    'Séries de test : 5 reps avec une charge proche de ton estimation. Si la 5e rep reste rapide, ajoute 5 % (ou 2,5 kg au développé) et recommence après 3 min de repos.',
+    'Arrête quand la 5e rep ralentit nettement : il t’en restait une seule (RIR 1). Maximum 3 séries de test. Jamais jusqu’à l’échec.',
+    'Note la charge. Estimation de ton maximum sur 1 rep : 1RM ≈ charge de 5 reps × 1,15.',
+    'Sécurité : squat dans une cage avec les barres de sécurité réglées juste sous la position basse, développé couché avec pareur ou sécurités. La technique doit rester identique sur toutes les reps.'],
+  tractions: ['Prise pronation largeur d’épaules. Départ bras complètement tendus, menton au-dessus de la barre, sans balancement ni kipping.',
+    'Une seule série, jusqu’à ne plus pouvoir faire une rep stricte. Une rep incomplète ne compte pas.'],
+  broad: ['Pieds parallèles derrière une ligne, élan des bras autorisé, réception sur les deux pieds sans reculer.',
+    'On mesure de la ligne au talon le plus proche. 3 essais, 1 min de repos, on garde le meilleur.'],
+  ftp: ['20 minutes à fond, mais régulier, assis, cadence 85–95 tours/min. Les 5 premières minutes légèrement en dessous de ce que tu crois pouvoir tenir, puis stabilise ; accélère seulement dans les 3 dernières minutes. Une puissance qui chute en fin de test = départ trop rapide.',
+    'Note ta puissance moyenne des 20 min en watts (et ta FC moyenne si tu as une ceinture).',
+    'FTP = puissance moyenne × 0,95. Sans capteur : FC seuil ≈ FC moyenne des 20 min × 0,95.',
+    '10 min de retour au calme très facile.',
+    'Refais toujours le test sur le même vélo : deux appareils différents peuvent afficher 5 à 10 % d’écart.'],
+  row2k: ['Réglage : rameur, drag factor 110–130, pieds sanglés, sangle sur la largeur des pieds. SkiErg : molette sur 5–6.',
+    '2 000 m à fond : départ puissant 10–15 coups, puis cale-toi sur un split régulier. 500 premiers m légèrement contrôlés, 1 000 m du milieu réguliers, 500 derniers m : tout donner. Cadence 26–32 coups/min au rameur.',
+    'Note ton temps. R2K = temps ÷ 4, ton split moyen pour 500 m.',
+    'Tu alternes rameur et SkiErg ? Teste celui que tu utiliseras le plus. Sur l’autre machine, travaille au ressenti (RPE) avec les mêmes durées.'],
+  run5k: ['Conditions : parcours plat, sans feux, par temps sec. Au-delà de 25 °C ou avec du vent fort, décale le test.',
+    'Échauffement « course qualité » complet, terminé 5 min avant le départ.',
+    'Stratégie : km 1 contrôlé (tu dois te dire « je peux tenir ça »), km 2–4 réguliers, dernier km : tout donner. Mieux vaut finir fort que s’écrouler.',
+    'Note ton temps. R5 = temps ÷ 5, ton allure moyenne au km.']
+};
+
+/* --- Blocs --- */
+var BLOCKS = {
+  b1:{name:'Bloc 1 · Base & hypertrophie', rir:['RIR 3 · 2','RIR 2 · 1','RIR 1–2 · 1'],
+      obj:'Construire la base : volume de muscu en 6–15 reps, plyométrie légère, accélérations courtes. En endurance, seuil fractionné et volume en zone 2.',
+      keys:['S2 = réglages : charges prudentes (RIR 3), allures issues des tests de S1. La fatigue cumulée d’un hybride arrive vite : reste sous contrôle.',
+        'Sprints : toujours en début de séance, frais, après 15 min d’échauffement. Si tu te sens lent, arrête : la qualité compte plus que le nombre.',
+        'Double séance : course le matin, muscu au moins 6 h après. Mange entre les deux (glucides + protéines).',
+        'Zone 2 = lent. Si tu ne peux pas parler en phrases complètes, ralentis.']},
+  b2:{name:'Bloc 2 · Force & VO2max', rir:['RIR 2 · 1','RIR 1–2 · 1','RIR 1 · 0–1'],
+      obj:'Charges lourdes (4–6 reps), plyométrie réactive, vitesse maximale lancée. En endurance, VO2max en course, seuil au vélo (FTP) et à l’ergomètre.',
+      keys:['Top sets : après la montée en charge, 1 série lourde à RIR 1–2, puis 2 séries à −10 %. Top set au-dessus de la fourchette → +2,5 à 5 kg la semaine suivante.',
+        'Drop jumps et sprints lancés : qualité maximale, récup complète. Ce sont les séances qui te rendent explosif et rapide.',
+        'VO2max : les fractions doivent être régulières. Si la dernière est 5 s/km plus lente que la première, tu es parti trop vite.',
+        'S8 est la semaine la plus dure : check-up du matin obligatoire, la décharge arrive juste après.']},
+  b3:{name:'Bloc 3 · Puissance & définition', rir:['RIR 2 · 1','RIR 1–2 · 0'],
+      obj:'Transformer la force en puissance (contrastes lourd + explosif), densité et techniques d’intensification pour la définition. En endurance, allures de course spécifiques 5–10 km.',
+      keys:['Contrastes : squat lourd puis sauts 30 s après. Le squat « réveille » le système nerveux et améliore la puissance du saut qui suit.',
+        'Définition : c’est le bloc idéal pour un léger déficit calorique. Garde les charges lourdes : c’est ce qui protège ton muscle.',
+        'Allure 10 km et semi : la sortie longue avec blocs à allure semi prépare un semi solide après le programme.',
+        'S11 : dernière semaine dure. S12 = affûtage et tests.']}
+};
+
+/* --- Exercice ajouté par TEMPER (élévations latérales en fin de Haut A) --- */
+function ELEV_ADD(sets){ return X('elev_add','Élévations latérales haltères',{g:'Z',k:'iso',sets:sets,reps:'12–15',rest:'45 s',tempo:'2-0-1-0',cue:'Ajout TEMPER : 2e dose d’épaules de la semaine.',add:true}); }
+
+/* --- Séances de muscu par bloc --- */
+var MUSCU = {
+ b1:{
+  basA:{title:'Bas A', sub:'Vitesse · plyométrie · force', dur:'≈ 55–64 min', warm:'sprint', ex:[
+    X('sprint20','Sprints · accélérations départ 3 appuis',{g:'A',log:'sprint',sets:[5,6,6],reps:'20 m',rest:'90 s',cue:'Vitesse max sur 20 m, retour en marchant. Frais = rapide et sans risque pour les ischios.'}),
+    X('boxjump','Box jumps (descente en marchant)',{g:'B',log:'plyo',sets:[3,3,4],reps:'5',rest:'60 s',cue:'Sauter haut, réception silencieuse. On descend de la box à pied.'}),
+    X('squat','Squat barre',{g:'C',sets:[3,4,4],reps:'6–8',rest:'2 min 30',tempo:'3-1-1-0',cue:'Profond, genoux dans l’axe, gainage maximal.'}),
+    X('rdl','Soulevé de terre roumain',{g:'D',sets:[3,3,3],reps:'8',rest:'2 min',tempo:'3-0-1-0',cue:'Hanches en arrière, dos neutre, étirement des ischios.'}),
+    X('bulgare','Fente bulgare haltères',{g:'E1',log:'uni',side:'jambe',sets:[2,3,3],reps:'8 / jambe',rest:'60 s',tempo:'3-0-1-0',cue:'Descente profonde et contrôlée.'}),
+    X('mollets_debout','Mollets debout lestés',{g:'E2',k:'iso',sets:[3,3,3],reps:'10–12',rest:'45 s',tempo:'2-2-1-0',cue:'2 s en étirement : tendon d’Achille solide pour courir.'}) ]},
+  hautA:{title:'Haut A', sub:'Force-hypertrophie · ≥ 6 h après la course', dur:'≈ 45–53 min', warm:'muscu', ex:[
+    X('dc','Développé couché barre',{g:'A1',sets:[3,4,4],reps:'6–8',rest:'90 s',tempo:'3-1-1-0',cue:'Omoplates serrées, pause 1 s poitrine.'}),
+    X('tractions','Tractions (lestées si plus de 10)',{g:'A2',sets:[3,4,4],reps:'6–8',rest:'90 s',tempo:'2-0-1-0',cue:'Départ bras tendus, menton au-dessus de la barre. Charge = lest.'}),
+    X('dm_halt','Développé militaire haltères assis',{g:'B1',sets:[3,3,3],reps:'8–10',rest:'75 s',tempo:'2-0-1-0',cue:'Gainage fort, descente au niveau du menton.'}),
+    X('rowing_barre','Rowing barre buste penché',{g:'B2',sets:[3,3,3],reps:'8–10',rest:'75 s',tempo:'2-0-1-1',cue:'Dos neutre, barre au nombril, 1 s en haut.'}),
+    X('dips','Dips (lestés si possible)',{g:'C1',sets:[2,2,3],reps:'10–12',rest:'45 s',tempo:'2-0-1-0',cue:'Buste légèrement penché, épaules basses.'}),
+    X('curl_incl','Curl incliné haltères',{g:'C2',k:'iso',sets:[2,2,3],reps:'10–12',rest:'45 s',tempo:'3-0-1-0',cue:'Biceps en position étirée.'}),
+    X('facepull','Face pull à la corde',{g:'D',k:'iso',sets:[2,2,2],reps:'15',rest:'45 s',tempo:'2-0-1-2',cue:'Santé des épaules : rotation externe en fin de mouvement.'}),
+    ELEV_ADD([2,3,3]) ]},
+  basB:{title:'Bas B', sub:'Hypertrophie · chaîne postérieure', dur:'≈ 41–47 min', warm:'muscu', ex:[
+    X('hipthrust','Hip thrust barre',{g:'A',sets:[3,3,4],reps:'10–12',rest:'90 s',tempo:'2-0-1-2',cue:'2 s de contraction en haut.',short:true}),
+    X('presse','Presse à cuisses',{g:'B',sets:[3,3,3],reps:'12–15',rest:'90 s',tempo:'3-0-1-0',cue:'Amplitude complète.',short:true}),
+    X('legcurl','Leg curl assis',{g:'C1',k:'iso',sets:[3,3,3],reps:'10–12',rest:'60 s',tempo:'3-0-1-1',cue:'Buste penché : ischios étirés.',short:true}),
+    X('legext','Leg extension',{g:'C2',k:'iso',sets:[2,3,3],reps:'12–15',rest:'60 s',tempo:'2-1-1-1',cue:'Pause 1 s en haut.',short:true}),
+    X('copenhagen','Copenhagen plank',{g:'D1',k:'iso',log:'time',side:'cote',sets:[2,2,3],reps:'20–30 s / côté',rest:'45 s',cue:'Adducteurs : prévention des blessures de l’aine.'}),
+    X('abwheel','Ab wheel (roue abdominale)',{g:'D2',k:'iso',log:'reps',sets:[3,3,3],reps:'8–10',rest:'45 s',tempo:'3-0-1-0',cue:'Bassin en rétroversion, ne pas creuser le dos.'}) ]},
+  hautB:{title:'Haut B + Engine', sub:'Hypertrophie, puis ergomètre', dur:'≈ 36–44 min', warm:'muscu', ex:[
+    X('incl_halt','Développé incliné haltères 30°',{g:'A1',sets:[3,3,4],reps:'10–12',rest:'60 s',tempo:'3-0-1-0',cue:'Étirement des pecs en bas.'}),
+    X('tirage_neutre','Tirage vertical prise neutre',{g:'A2',sets:[3,3,4],reps:'10–12',rest:'60 s',tempo:'2-0-1-1',cue:'Coudes vers les hanches.'}),
+    X('elev_lat','Élévations latérales haltères',{g:'B1',k:'iso',sets:[3,3,4],reps:'12–15',rest:'45 s',tempo:'2-0-1-0',cue:'Largeur d’épaules : la base de la « silhouette ».'}),
+    X('row_uni','Rowing unilatéral haltère',{g:'B2',log:'uni',side:'bras',sets:[3,3,3],reps:'10–12 / bras',rest:'45 s',tempo:'2-0-1-1',cue:'Étirement complet en bas.'}),
+    X('ext_tri_oh','Extension triceps corde au-dessus de la tête',{g:'C1',k:'iso',sets:[2,3,3],reps:'12',rest:'45 s',tempo:'3-0-1-0',cue:'Triceps étiré : plus d’hypertrophie.'}),
+    X('curl_marteau','Curl marteau',{g:'C2',k:'iso',sets:[2,3,3],reps:'12',rest:'45 s',tempo:'2-0-1-0',cue:'Coudes fixes.'}) ]}
+ },
+ b2:{
+  basA:{title:'Bas A', sub:'Vitesse maximale · plyométrie · force', dur:'≈ 59–67 min', warm:'sprint', ex:[
+    X('sprint_lance','Sprints départ lancé (15 m d’élan + 20 m)',{g:'A',log:'sprint',sets:[4,5,5],reps:'20 m lancés',rest:'2 min 30',cue:'Vitesse maximale, relâché. Récup complète : 2–3 min en marchant.'}),
+    X('dropjump','Drop jumps (box 30 cm)',{g:'B',log:'plyo',sets:[3,3,4],reps:'5',rest:'60 s',cue:'Se laisser tomber, rebondir immédiatement le plus haut possible.'}),
+    X('squat','Squat barre — top set puis 2 back-off à −10 %',{g:'C',log:'topset',sets:[3,3,3],reps:'1 × 4–5 + 2 × 6 (−10 %)',top:[4,5],back:6,rest:'3 min',tempo:'2-1-1-0',cue:'Top set lourd à RIR 1–2, puis 2 séries à −10 %.'}),
+    X('trapbar','Soulevé de terre trap bar',{g:'D',sets:[3,3,3],reps:'4–5',rest:'2 min 30',tempo:'2-0-1-0',cue:'Pousser le sol, barre proche, dos neutre.'}),
+    X('fentes','Fentes marchées lestées',{g:'E1',log:'uni',side:'jambe',sets:[2,3,3],reps:'8 / jambe',rest:'60 s',tempo:'2-0-1-0',cue:'Grands pas, genou arrière qui frôle le sol.'}),
+    X('mollets_flechi','Mollets lourds genou fléchi',{g:'E2',k:'iso',sets:[3,3,3],reps:'8',rest:'45 s',tempo:'2-2-1-0',cue:'Soléaire : le muscle le plus sollicité en course.'}) ]},
+  hautA:{title:'Haut A', sub:'Force · ≥ 6 h après la course', dur:'≈ 52 min', warm:'muscu', ex:[
+    X('dc','Développé couché — top set puis 2 back-off à −10 %',{g:'A1',log:'topset',sets:[3,3,3],reps:'1 × 4–5 + 2 × 6 (−10 %)',top:[4,5],back:6,rest:'2 min',tempo:'2-1-1-0',cue:'Barre qui ralentit nettement = RIR 1.'}),
+    X('tractions_lest','Tractions lestées',{g:'A2',sets:[4,4,4],reps:'4–6',rest:'2 min',tempo:'2-0-1-0',cue:'Lest dans un sac ou à la ceinture. Charge = lest.'}),
+    X('dm_barre','Développé militaire barre debout',{g:'B1',sets:[3,3,3],reps:'5–6',rest:'90 s',tempo:'2-0-1-0',cue:'Fessiers et abdos serrés.'}),
+    X('pendlay','Rowing Pendlay',{g:'B2',sets:[3,3,3],reps:'6',rest:'90 s',tempo:'1-0-X-0',cue:'Barre qui repart du sol à chaque rep, explosif.'}),
+    X('pompes_plyo','Pompes plyométriques',{g:'C',log:'plyo',sets:[3,3,3],reps:'5',rest:'60 s',cue:'Mains qui décollent du sol, réception souple.'}),
+    X('facepull','Face pull à la corde',{g:'D',k:'iso',sets:[2,2,2],reps:'15',rest:'45 s',tempo:'2-0-1-2',cue:'Santé des épaules.'}),
+    ELEV_ADD([3,3,3]) ]},
+  basB:{title:'Bas B', sub:'Hypertrophie · ischios · fessiers', dur:'≈ 46–48 min', warm:'muscu', ex:[
+    X('hipthrust_lourd','Hip thrust barre lourd',{g:'A',sets:[3,3,3],reps:'6–8',rest:'2 min',tempo:'2-0-1-1',cue:'Tibias verticaux en haut.',short:true}),
+    X('hack','Hack squat (ou presse pieds bas)',{g:'B',sets:[3,3,3],reps:'8–10',rest:'90 s',tempo:'3-0-1-0',cue:'Descente profonde.',short:true}),
+    X('nordic','Nordic curl (assisté si besoin)',{g:'C1',k:'iso',log:'reps',sets:[3,3,3],reps:'4–6',rest:'90 s',tempo:'5-0-X-0',cue:'Descente la plus lente possible : protège les ischios pour les sprints.',short:true}),
+    X('legext','Leg extension',{g:'C2',k:'iso',sets:[3,3,3],reps:'10–12',rest:'60 s',tempo:'2-1-1-1',cue:'Dernière série S8 : + partielles longues.',tech:{type:'partials',weeks:[8]},short:true}),
+    X('adducteurs','Adducteurs à la machine',{g:'D1',k:'iso',sets:[2,2,3],reps:'12–15',rest:'45 s',tempo:'2-1-1-0',cue:'Ouverture maximale.'}),
+    X('pallof','Pallof press',{g:'D2',k:'iso',log:'uni',side:'cote',sets:[3,3,3],reps:'10 / côté',rest:'45 s',tempo:'2-2-1-0',cue:'Anti-rotation : le gainage utile pour courir et soulever.'}) ]},
+  hautB:{title:'Haut B + Engine', sub:'Hypertrophie, puis ergomètre', dur:'≈ 38–39 min', warm:'muscu', ex:[
+    X('dc_halt','Développé couché haltères',{g:'A1',sets:[3,3,3],reps:'8–10',rest:'60 s',tempo:'3-0-1-0',cue:'Haltères sous la poitrine en bas.'}),
+    X('row_appuye','Rowing poitrine appuyée',{g:'A2',sets:[3,3,3],reps:'8–10',rest:'60 s',tempo:'2-0-1-1',cue:'Serrer 1 s en haut.'}),
+    X('elev_cable','Élévations latérales câble',{g:'B1',k:'iso',sets:[3,4,4],reps:'12–15',rest:'45 s',tempo:'2-0-1-0',cue:'Tension continue.'}),
+    X('oiseau','Oiseau haltères',{g:'B2',k:'iso',sets:[3,3,3],reps:'15',rest:'45 s',tempo:'2-0-1-1',cue:'Deltoïdes postérieurs.'}),
+    X('barre_front','Barre au front EZ',{g:'C1',k:'iso',sets:[3,3,3],reps:'10',rest:'45 s',tempo:'3-0-1-0',cue:'Coudes fixes.'}),
+    X('curl_ez','Curl barre EZ',{g:'C2',k:'iso',sets:[3,3,3],reps:'10',rest:'45 s',tempo:'2-0-1-0',cue:'Strict, sans élan.'}) ]}
+ },
+ b3:{
+  basA:{title:'Bas A', sub:'Vitesse · contraste force-puissance', dur:'≈ 58–62 min', warm:'sprint', ex:[
+    X('sprint40','Sprints 40 m (départ debout)',{g:'A',log:'sprint',sets:[4,5],reps:'40 m',rest:'3 min',cue:'Accélération puis vitesse max. Récup complète.'}),
+    X('squat_lourd','Squat barre lourd',{g:'B1',sets:[3,3],reps:'3',rest:'30 s → B2',tempo:'2-1-1-0',cue:'RIR 2, charge de ton top set de S8. Enchaîne 30 s après sur B2.',calc:'s8top'}),
+    X('cmj','Sauts verticaux (CMJ) sans charge',{g:'B2',log:'plyo',sets:[3,3],reps:'3',rest:'2 min 30',cue:'Contraste : le squat lourd « potentialise » le saut. Hauteur maximale.'}),
+    X('trapjump','Trap bar jump (20–30 % de ta charge)',{g:'C',sets:[3,3],reps:'5',rest:'90 s',cue:'Sauter avec la barre, réception souple, reset entre les reps.',calc:'trapjump'}),
+    X('bulgare','Fente bulgare haltères',{g:'D1',log:'uni',side:'jambe',sets:[3,3],reps:'10–12 / jambe',rest:'60 s',tempo:'3-0-1-0',cue:'Densité : repos courts.'}),
+    X('pogo','Pogo jumps',{g:'D2',log:'plyo',sets:[3,3],reps:'20',rest:'45 s',cue:'Réactivité de la cheville.'}) ]},
+  hautA:{title:'Haut A', sub:'Puissance · ≥ 6 h après la course', dur:'≈ 44 min', warm:'muscu', ex:[
+    X('dc_contraste','Développé couché',{g:'A1',sets:[3,3],reps:'3–5',rest:'30 s → A2',tempo:'2-1-X-0',cue:'RIR 2, montée explosive. Enchaîne 30 s après sur A2.'}),
+    X('mb_chest','Lancer de medicine ball poitrine (mur)',{g:'A2',log:'plyo',sets:[3,3],reps:'5',rest:'2 min',cue:'Lancer le plus fort possible, contraste avec le développé.'}),
+    X('tractions_expl','Tractions lestées',{g:'B1',sets:[3,3],reps:'3–5',rest:'30 s → B2',tempo:'2-0-X-0',cue:'Montée explosive. Charge = lest.'}),
+    X('mb_slam','Medicine ball slam',{g:'B2',log:'plyo',sets:[3,3],reps:'6',rest:'2 min',cue:'Tout le corps, vitesse maximale.'}),
+    X('dm_halt_d','Développé militaire haltères',{g:'C1',sets:[3,3],reps:'10–12',rest:'45 s',tempo:'2-0-1-0',cue:'Densité.'}),
+    X('facepull','Face pull à la corde',{g:'C2',k:'iso',sets:[3,3],reps:'15–20',rest:'45 s',tempo:'2-0-1-2',cue:'Santé des épaules.'}),
+    ELEV_ADD([3,3]) ]},
+  basB:{title:'Bas B', sub:'Densité · définition', dur:'≈ 39 min', warm:'muscu', ex:[
+    X('hipthrust','Hip thrust barre',{g:'A',sets:[3,3],reps:'12–15',rest:'75 s',tempo:'2-0-1-2',cue:'Dernière série : rest-pause (15 s, ×2).',tech:{type:'restpause'},short:true}),
+    X('presse','Presse à cuisses',{g:'B',sets:[3,3],reps:'15–20',rest:'75 s',tempo:'2-0-1-0',cue:'Dernière série : drop set (−30 %).',tech:{type:'drop',pct:30},short:true}),
+    X('legcurl_myo','Leg curl assis — myo-reps',{g:'C1',k:'iso',log:'myo',sets:[2,2],reps:'1 série d’activation 15–20 reps, puis mini-séries de 5',rest:'45 s',tempo:'2-0-1-1',cue:'Chaque séquence compte pour 2 séries.',short:true}),
+    X('legext_part','Leg extension + partielles longues',{g:'C2',k:'iso',sets:[3,3],reps:'15–20',rest:'30 s',tempo:'2-0-1-1',cue:'À l’échec, partielles dans la moitié basse.',tech:{type:'partials',all:true},short:true}),
+    X('copenhagen','Copenhagen plank',{g:'D1',k:'iso',log:'time',side:'cote',sets:[3,3],reps:'30 s / côté',rest:'30 s',cue:'Adducteurs.'}),
+    X('hlr','Hanging leg raise',{g:'D2',k:'iso',log:'reps',sets:[3,3],reps:'10–12',rest:'30 s',tempo:'2-0-1-1',cue:'Bassin qui s’enroule, pas d’élan.'}) ]},
+  hautB:{title:'Haut B + Engine', sub:'Densité · définition, puis ergomètre', dur:'≈ 34 min', warm:'muscu', ex:[
+    X('incl_halt','Développé incliné haltères',{g:'A1',sets:[3,3],reps:'12–15',rest:'45 s',tempo:'3-0-1-0',cue:'Repos courts.'}),
+    X('tirage_large','Tirage vertical prise large',{g:'A2',sets:[3,3],reps:'12–15',rest:'45 s',tempo:'2-0-1-1',cue:'Étirement complet.'}),
+    X('elev_myo','Élévations latérales — myo-reps',{g:'B1',k:'iso',log:'myo',sets:[2,2],reps:'1 série d’activation 15–20 reps, puis mini-séries de 5',rest:'45 s',tempo:'2-0-1-0',cue:'Chaque séquence compte pour 2 séries.'}),
+    X('ecarte_poulie','Écarté poulie vis-à-vis',{g:'B2',k:'iso',sets:[3,3],reps:'15',rest:'30 s',tempo:'2-1-1-1',cue:'Dernière série : drop set.',tech:{type:'drop'}}),
+    X('ext_tri','Extension triceps corde',{g:'C1',k:'iso',sets:[3,3],reps:'15',rest:'30 s',tempo:'2-0-1-1',cue:'Dernière série : drop set.',tech:{type:'drop'}}),
+    X('curl_bayes','Curl Bayesian à la poulie',{g:'C2',k:'iso',sets:[3,3],reps:'15',rest:'30 s',tempo:'3-0-1-0',cue:'Biceps étiré.'}) ]}
+ }
+};
+
+/* --- Endurance semaine par semaine (fr = nb de fractions à logger) --- */
+var ENDU = {
+ qual:{ /* course qualité */
+  2:{label:'SEUIL · 4 × 6 min', txt:'4 × 6 min à [[P:20:30]], récup 90 s TROTTINÉE', fr:4},
+  3:{label:'SEUIL · 3 × 10 min', txt:'3 × 10 min à [[P:20:30]], récup 2 min TROTTINÉE', fr:3},
+  4:{label:'TEMPO · 25 min continu', txt:'25 min continu à [[P:25:30]]', fr:1},
+  5:{label:'RAPPEL · 5 × 3 min', txt:'5 × 3 min à [[P:20:30]], récup 1 min 30 TROTTINÉE', fr:5},
+  6:{label:'VO2MAX · 5 × 1 000 m', txt:'5 × 1 000 m à [[P:-3:3]], récup 2 min TROTTINÉE', fr:5},
+  7:{label:'VO2MAX · 6 × 800 m', txt:'6 × 800 m à [[P:-5:0]], récup 2 min TROTTINÉE', fr:6},
+  8:{label:'VO2MAX LONG · 5 × 1 200 m', txt:'5 × 1 200 m à [[P:0:5]], récup 2 min 30 TROTTINÉE', fr:5},
+  9:{label:'RAPPEL · 4 × 800 m', txt:'4 × 800 m à [[P:-3:3]], récup 2 min TROTTINÉE', fr:4},
+  10:{label:'ALLURE 10 KM · 3 × 2 km', txt:'3 × 2 km à [[P:10:15]], récup 2 min TROTTINÉE', fr:3},
+  11:{label:'SPÉCIFIQUE · 2 × 3 km + 4 × 400 m', txt:'2 × 3 km à [[P:10:15]] + 4 × 400 m à [[P:-12:-8]], récup 2–3 min TROTTINÉE', fr:6},
+  12:{label:'RAPPEL · 4 × 400 m', txt:'4 × 400 m à [[P:-5:0]], récup 90 s TROTTINÉE', fr:4}},
+ bike:{
+  2:{label:'Z2 · 60 min', txt:'60 min à [[F:56:75]]', z2:1},
+  3:{label:'Z2 · 70 min', txt:'70 min à [[F:56:75]]', z2:1},
+  4:{label:'Z2 · 75 min', txt:'75 min à [[F:56:75]]', z2:1},
+  5:{label:'Z2 · 45 min', txt:'45 min à [[F:56:70]]', z2:1},
+  6:{label:'FTP · 3 × 10 min', txt:'3 × 10 min à [[F:90:95]], récup 5 min Z1', fr:3},
+  7:{label:'FTP · 2 × 15 min', txt:'2 × 15 min à [[F:90:95]], récup 5 min Z1', fr:2},
+  8:{label:'FTP · 2 × 20 min', txt:'2 × 20 min à [[F:88:95]], récup 5 min Z1', fr:2},
+  9:{label:'Z2 · 50 min', txt:'50 min à [[F:56:70]]', z2:1},
+  10:{label:'VO2 · 5 × 3 min', txt:'5 × 3 min à [[F:110:120]], récup 3 min Z1', fr:5},
+  11:{label:'VO2 · 6 × 3 min', txt:'6 × 3 min à [[F:110:120]], récup 3 min Z1', fr:6}},
+ facile:{
+  2:{label:'35 min + 4 lignes droites', txt:'35 min à [[P:75:105]] + 4 lignes droites'},
+  3:{label:'40 min + 4 lignes droites', txt:'40 min à [[P:75:105]] + 4 lignes droites'},
+  4:{label:'40 min + 6 lignes droites', txt:'40 min à [[P:75:105]] + 6 lignes droites'},
+  5:{label:'30 min', txt:'30 min à [[P:75:105]]'},
+  6:{label:'40 min + 4 lignes droites', txt:'40 min à [[P:75:105]] + 4 lignes droites'},
+  7:{label:'40 min + 6 lignes droites', txt:'40 min à [[P:75:105]] + 6 lignes droites'},
+  8:{label:'45 min + 6 lignes droites', txt:'45 min à [[P:75:105]] + 6 lignes droites'},
+  9:{label:'30 min', txt:'30 min à [[P:75:105]]'},
+  10:{label:'40 min + 6 lignes droites', txt:'40 min à [[P:75:105]] + 6 lignes droites'},
+  11:{label:'40 min + 6 lignes droites', txt:'40 min à [[P:75:105]] + 6 lignes droites'},
+  12:{label:'25 min facile + 4 lignes droites', txt:'25 min facile à [[P:75:105]] + 4 lignes droites. Pas de Bas B cette semaine.'}},
+ erg:{
+  2:{label:'AÉROBIE · 4 × 5 min', txt:'4 × 5 min à [[S:12:16]], récup 1 min 30 PASSIVE', fr:4},
+  3:{label:'AÉROBIE · 5 × 5 min', txt:'5 × 5 min à [[S:12:16]], récup 1 min 30 PASSIVE', fr:5},
+  4:{label:'AÉROBIE · 4 × 8 min', txt:'4 × 8 min à [[S:10:14]], récup 2 min PASSIVE', fr:4},
+  5:{label:'3 × 5 min', txt:'3 × 5 min à [[S:14:18]], récup 1 min 30 PASSIVE', fr:3},
+  6:{label:'SEUIL · 5 × 4 min', txt:'5 × 4 min à [[S:6:10]], récup 1 min 30 PASSIVE', fr:5},
+  7:{label:'SEUIL · 6 × 4 min', txt:'6 × 4 min à [[S:6:10]], récup 1 min 30 PASSIVE', fr:6},
+  8:{label:'SEUIL · 4 × 6 min', txt:'4 × 6 min à [[S:6:10]], récup 2 min PASSIVE', fr:4},
+  9:{label:'3 × 4 min', txt:'3 × 4 min à [[S:8:12]], récup 1 min 30 PASSIVE', fr:3},
+  10:{label:'SPRINTS · 8 × 250 m', txt:'8 × 250 m à [[S:-6:-3]], récup 1 min 30 PASSIVE', fr:8},
+  11:{label:'SPRINTS · 10 × 250 m', txt:'10 × 250 m à [[S:-6:-3]], récup 1 min 30 PASSIVE', fr:10}},
+ longue:{
+  2:{label:'60 min', txt:'60 min à [[P:75:105]]'},
+  3:{label:'70 min', txt:'70 min à [[P:75:105]]'},
+  4:{label:'75 min, finish allure 10 dernières min', txt:'75 min à [[P:75:105]], les 10 dernières min à [[P:30:40]]'},
+  5:{label:'50 min', txt:'50 min à [[P:75:105]]'},
+  6:{label:'75 min', txt:'75 min à [[P:75:105]]'},
+  7:{label:'80 min, 15 dernières min plus vite', txt:'80 min à [[P:75:105]], les 15 dernières min à [[P:30:40]]'},
+  8:{label:'85 min', txt:'85 min à [[P:75:105]]'},
+  9:{label:'60 min', txt:'60 min à [[P:75:105]]'},
+  10:{label:'90 min dont 3 × 10 min allure semi', txt:'90 min à [[P:75:105]] dont 3 × 10 min à [[P:25:35]] (allure semi)', fr:3},
+  11:{label:'90 min dont 20 min allure semi', txt:'90 min à [[P:75:105]] dont 20 min à [[P:25:35]] (allure semi)', fr:1}}
+};
+
+var DELOAD_ENDU_NOTE = 'Volume −30 à −40 %, un rappel d’intensité court.';
+
+/* --- Méthode (pages d'info, reprises du programme) --- */
+var RULES = [
+ ['1 · Séparer course et muscu','6 h minimum entre les deux, idéalement sur des jours différents. Plus la récupération est longue, moins il y a d’interférence (Robineau 2016).'],
+ ['2 · Vitesse et sauts au frais','Sprints et plyométrie en début de séance, jamais après la fatigue : qualité maximale et ischios protégés.'],
+ ['3 · Le vélo et l’ergomètre, amis du muscu','À intensité égale, le vélo interfère moins avec la force que la course (Wilson 2012). Ils apportent du volume cardio sans chocs pour les jambes.'],
+ ['4 · 80 % facile','Une seule séance de course difficile par semaine, le reste en zone 2. C’est ce qui laisse de l’énergie pour soulever lourd.'],
+ ['5 · Force lourde = meilleur coureur','La musculation lourde et la plyométrie améliorent l’économie de course (Blagrove 2018 ; Ramirez-Campillo 2014).'],
+ ['6 · Volume muscu « suffisant »','10 à 16 séries difficiles par muscle et par semaine, proches de l’échec : assez pour gagner du muscle, sans épuiser la récupération.'],
+ ['7 · Périodiser','Base → force → puissance, avec une décharge toutes les 4 semaines. On ne pousse pas tout au maximum en même temps.']
+];
+var ORDER = [
+ ['Bas A','Sprints + plyo + force. Jambes fraîches : vitesse et charges lourdes.'],
+ ['Course qualité (matin) + Haut A (≥ 6 h après)','Le haut du corps ne gêne pas la course du matin.'],
+ ['Bike · Z2 ou FTP','Cardio sans impact, les jambes récupèrent du Bas A.'],
+ ['Course facile + lignes droites (matin) + Bas B (≥ 6 h après)','Course facile avant les jambes : aucune interférence.'],
+ ['Haut B, puis Engine (rameur ou SkiErg, 15–25 min)','Le SkiErg sollicite surtout le haut : parfait après le Haut B.'],
+ ['Sortie longue','48 h après le Bas B.'],
+ ['Repos','Marche, mobilité.']
+];
+
+/* ===================== TEMPER · LOGIQUE ===================== */
+var LS = {
+  get:function(k,d){ try{ var v=localStorage.getItem('temper_'+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set:function(k,v){ try{ localStorage.setItem('temper_'+k, JSON.stringify(v)); }catch(e){} }
+};
+var ST = {
+  settings: LS.get('settings', {week:1, mode:'full', sensor:false}),
+  tests: LS.get('tests', {s1:{}, s12:{}}),
+  logs: LS.get('logs', {}),
+  checkups: LS.get('checkups', {})
+};
+if(!ST.tests.s1) ST.tests.s1={}; if(!ST.tests.s12) ST.tests.s12={};
+function saveAll(){ LS.set('settings',ST.settings); LS.set('tests',ST.tests); LS.set('logs',ST.logs); LS.set('checkups',ST.checkups); }
+
+var VIEW = {name:'week', sid:null};
+
+/* ---------- utilitaires ---------- */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function num(v){ if(v==null||v==='') return null; var n=parseFloat(String(v).replace(',','.')); return isNaN(n)?null:n; }
+function r05(x){ return Math.round(x*2)/2; }
+function kgs(x){ var v=r05(x); return (v%1===0? v.toFixed(0) : v.toFixed(1).replace('.',',')); }
+function parseTime(s){ /* "22:30", "22'30", "22.30", "7:20.5" → secondes */
+  if(s==null||s==='') return null; s=String(s).trim().replace(/[’'′]/g,':').replace(/"/g,'').replace(',', '.');
+  var p=s.split(':'); if(p.length===1){ var n=parseFloat(p[0]); return isNaN(n)?null:n*60; }
+  var m=parseFloat(p[0]), sec=parseFloat(p[1]); if(isNaN(m)||isNaN(sec)) return null; return m*60+sec; }
+function fmtMS(sec, sep){ if(sec==null) return '—'; sec=Math.round(sec); var m=Math.floor(sec/60), s=sec%60; return m+(sep||"'")+(s<10?'0':'')+s; }
+function offTxt(a){ var sign=a<0?'−':'+'; a=Math.abs(a); return sign+(a>=60? fmtMS(a,"'") : a+' s'); }
+function repsHi(str){ var m=String(str).match(/\d+/g); if(!m) return null; return parseInt(m[Math.min(1,m.length-1)],10); }
+function todayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+/* ---------- repères calculés depuis les tests ---------- */
+function derived(){
+  var t=ST.tests.s1, o={};
+  var r5=parseTime(t.run5k); o.R5 = r5? r5/5 : null;
+  var r2=parseTime(t.row2k); o.R2K = r2? r2/4 : null;
+  var w=num(t.ftpW); o.FTP = w? w*0.95 : null;
+  var h=num(t.ftpHR); o.FCS = h? h*0.95 : null;
+  ['squat5','trap5','bench5'].forEach(function(k){ var v=num(t[k]); o[k+'_1rm']= v? v*1.15 : null; });
+  return o;
+}
+var HRZ = [ {n:'Z1 · Récup', lo:0, hi:81, f:[0,55]}, {n:'Z2 · Endurance', lo:81, hi:89, f:[56,75]},
+  {n:'Sweet spot / FTP', lo:94, hi:99, f:[88,95]}, {n:'Seuil', lo:100, hi:105, f:[95,105]}, {n:'VO2max', lo:106, hi:null, f:[106,120]} ];
+function zoneOfFtp(a,b){ var m=(a+b)/2; if(m<55.5) return HRZ[0]; if(m<80) return HRZ[1]; if(m<96) return HRZ[2]; if(m<105.5) return HRZ[3]; return HRZ[4]; }
+function tok(str){
+  var D=derived();
+  return String(str).replace(/\[\[(P|F|S):(-?\d+):(-?\d+)\]\]/g, function(_,t,a,b){
+    a=parseInt(a,10); b=parseInt(b,10);
+    if(t==='P'){ if(D.R5) return '<b class="v">'+fmtMS(D.R5+a)+'–'+fmtMS(D.R5+b)+'/km</b>';
+      return '<b class="v">R5 '+offTxt(a)+' à '+offTxt(b)+'/km</b>'; }
+    if(t==='S'){ if(D.R2K) return '<b class="v">'+fmtMS(D.R2K+a,':')+'–'+fmtMS(D.R2K+b,':')+' /500 m</b>';
+      return '<b class="v">R2K '+offTxt(a)+' à '+offTxt(b)+'/500 m</b>'; }
+    if(t==='F'){ var z=zoneOfFtp(a,b);
+      if(ST.settings.sensor){ if(D.FTP) return '<b class="v">'+Math.round(D.FTP*a/100)+'–'+Math.round(D.FTP*b/100)+' W</b> <span class="mu">('+a+'–'+b+' % FTP)</span>';
+        return '<b class="v">'+a+'–'+b+' % FTP</b>'; }
+      var rng = z.hi? (z.lo+'–'+z.hi+' %') : ('> '+z.lo+' %');
+      if(D.FCS){ var bp = z.hi? (Math.round(D.FCS*z.lo/100)+'–'+Math.round(D.FCS*z.hi/100)+' bpm') : ('> '+Math.round(D.FCS*z.lo/100)+' bpm');
+        if(z.lo===0) bp='< '+Math.round(D.FCS*0.81)+' bpm';
+        return '<b class="v">FC '+bp+'</b> <span class="mu">('+z.n+', '+a+'–'+b+' % FTP)</span>'; }
+      return '<b class="v">'+z.n+' · '+(z.lo===0?'< 81 %':rng)+' FC seuil</b> <span class="mu">('+a+'–'+b+' % FTP)</span>'; }
+    return _;
+  });
+}
+
+/* ---------- construction des semaines ---------- */
+function blockOf(w){ if(w>=2&&w<=4) return {k:'b1',i:w-2}; if(w===5) return {k:'b1',i:2,deload:true,base:4};
+  if(w>=6&&w<=8) return {k:'b2',i:w-6}; if(w===9) return {k:'b2',i:2,deload:true,base:8};
+  if(w===10||w===11) return {k:'b3',i:w-10}; return null; }
+function phaseName(w){ if(w===1) return 'Tests & calibration'; if(w===12) return 'Affûtage & tests';
+  var b=blockOf(w); if(b.deload) return 'Décharge · '+BLOCKS[b.k].name.replace(/^Bloc \d · /,''); return BLOCKS[b.k].name; }
+function rirLabel(w){ if(w===1) return 'Tests · puis 2 séries à RIR 3'; if(w===12) return 'Retests · 2 séries à RIR 3';
+  var b=blockOf(w); if(b.deload) return '2 séries · charges −10 % · RIR 4'; return BLOCKS[b.k].rir[b.i]; }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function prepEx(list, idx, opts){ opts=opts||{};
+  return list.map(function(e){ var x=clone(e);
+    x.ns = opts.ns!=null? opts.ns : (Array.isArray(x.sets)? x.sets[Math.min(idx,x.sets.length-1)] : x.sets);
+    if(opts.deload){ x.deload=true; x.tech=null;
+      if(x.log==='sprint'){ x.ns=4; x.reps='20 m à 90 %'; }
+      else if(x.log==='plyo'){ x.ns=2; }
+      else { x.ns=2; if(x.log==='topset'){ x.log='sets'; x.reps='5'; } } }
+    if(opts.easy){ x.tech=null; if(x.log==='topset'){ x.log='sets'; } }
+    if(x.tech && x.tech.weeks && x.tech.weeks.indexOf(opts.week)<0) x.tech=null;
+    return x; });
+}
+function T(set,key,title,unit,proto,extra){ return {type:'test', set:set, key:key, title:title, unit:unit, proto:proto, extra:extra||''}; }
+
+function getSessions(w){
+  var S=[], mode=ST.settings.mode, b=blockOf(w);
+  if(w===1){
+    var B1=MUSCU.b1;
+    S.push({id:'basA', title:'Bas A', sub:'Tests force & explosivité', kind:'muscu', warm:['sprint'], notes:['10 min de pause entre le test du squat et celui du soulevé trap bar.'],
+      tests:[T('s1','broad','Test 3 · Saut en longueur sans élan','m',PROTO.broad)],
+      ex:[X('sprint30','Sprints 30 m (non chronométrés)',{g:'S',log:'sprint',ns:2,reps:'30 m',rest:'3 min en marchant',cue:'Départ debout, vitesse maximale. Pas de chrono : entraînement uniquement.'})],
+      tests2:[T('s1','squat5','Test 1 · Squat — charge de 5 reps (RIR 1)','kg',PROTO.rm5), T('s1','trap5','Test 1 · Soulevé trap bar — charge de 5 reps (RIR 1)','kg',PROTO.rm5,'10 min de pause après le squat.')],
+      ex2: prepEx(B1.basA.ex.filter(function(e){return e.id==='bulgare'||e.id==='mollets_debout';}),0,{ns:2,easy:true}),
+      ex2note:'2 séries de fentes bulgares et de mollets pour apprendre les mouvements (RIR 3).'});
+    S.push({id:'qual', title:'Course', sub:'Matin · Haut A le soir', kind:'run', warm:['easy'], endu:{type:'run', z2:true, label:'30 min au ressenti + 4 lignes droites', txt:'30 min à [[P:75:105]] au ressenti (phrases complètes) + 4 lignes droites'}});
+    S.push({id:'hautA', title:'Haut A', sub:'Soir · tests + calibration', kind:'muscu', warm:['muscu'],
+      tests:[T('s1','bench5','Test 1 · Développé couché — charge de 5 reps (RIR 1)','kg',PROTO.rm5), T('s1','tractions','Test 2 · Tractions max','reps',PROTO.tractions,'Après le développé couché, 5 min de repos.')],
+      ex: prepEx(B1.hautA.ex.filter(function(e){return e.id!=='dc'&&e.id!=='tractions';}),0,{ns:2,easy:true}),
+      exnote:'Puis 2 séries de chaque autre exercice du Haut A, RIR 3.'});
+    S.push({id:'bike', title:'Bike', sub:'Test FTP 20 min', kind:'bike', warm:['ftp'], tests:[T('s1','ftp','Test 5 · FTP vélo 20 min','',PROTO.ftp)]});
+    S.push({id:'facile', title:'Course facile', sub:'Matin · Bas B le soir', kind:'run', warm:['easy'], endu:{type:'run', z2:true, label:'30 min facile', txt:'30 min facile à [[P:75:105]]'}});
+    S.push({id:'basB', title:'Bas B', sub:'2 séries, RIR 3 · trouver tes charges', kind:'muscu', warm:['muscu'], ex: prepEx(B1.basB.ex,0,{ns:2,easy:true})});
+    S.push({id:'hautB', title:'Haut B + test 2 000 m', sub:'2 séries, RIR 3 · puis test ergomètre', kind:'muscu', warm:['muscu','row2k'], ex: prepEx(B1.hautB.ex,0,{ns:2,easy:true}),
+      testsAfter:[T('s1','row2k','Test 6 · 2 000 m ergomètre','temps (m:ss)',PROTO.row2k,'15 min après la muscu, échauffement complet du test.')]});
+    S.push({id:'longue', title:'Test 5 km', sub:'Avec l’échauffement « course qualité »', kind:'run', warm:['runq'], tests:[T('s1','run5k','Test 7 · 5 km course','temps (mm:ss)',PROTO.run5k)]});
+  } else if(w===12){
+    var D=derived(), t1=ST.tests.s1;
+    function ld(k){ var v=num(t1[k]); return v? ' Charge : '+kgs(v)+' kg (ta charge de 5 reps de S1).' : ' Charge : ta charge de 5 reps de S1.'; }
+    S.push({id:'basA', title:'Bas A', sub:'Retests force & explosivité', kind:'muscu', warm:['sprint'],
+      tests:[T('s12','broad','Saut en longueur sans élan','m',PROTO.broad)],
+      ex:[X('sprint30','Sprints 30 m (non chronométrés)',{g:'S',log:'sprint',ns:2,reps:'30 m',rest:'3 min en marchant',cue:'Pas de chrono : entraînement uniquement.'})],
+      tests2:[T('s12','squatReps','Squat — max de reps','reps',[],ld('squat5')), T('s12','trapReps','Soulevé trap bar — max de reps','reps',[],ld('trap5'))]});
+    S.push({id:'qual', title:'Course qualité', sub:'Matin · Haut A le soir', kind:'run', warm:['runq'], endu:{type:'run', label:ENDU.qual[12].label, txt:ENDU.qual[12].txt, fr:ENDU.qual[12].fr}});
+    S.push({id:'hautA', title:'Haut A', sub:'Soir · retests', kind:'muscu', warm:['muscu'],
+      tests:[T('s12','benchReps','Développé couché — max de reps','reps',[],ld('bench5')), T('s12','tractions','Tractions max','reps',PROTO.tractions)]});
+    S.push({id:'bike', title:'Bike', sub:'Test FTP 20 min', kind:'bike', warm:['ftp'], tests:[T('s12','ftp','Test FTP 20 min','',PROTO.ftp)]});
+    if(mode==='full') S.push({id:'facile', title:'Course facile', sub:'Pas de Bas B cette semaine', kind:'run', warm:['easy'], endu:{type:'run', z2:true, label:ENDU.facile[12].label, txt:ENDU.facile[12].txt}});
+    S.push({id:'hautB', title:'Haut B + test 2 000 m', sub:'2 séries, RIR 3 · puis test ergomètre', kind:'muscu', warm:['muscu','row2k'], ex: prepEx(MUSCU.b3.hautB.ex,0,{ns:2,easy:true}),
+      testsAfter:[T('s12','row2k','Test 2 000 m ergomètre','temps (m:ss)',PROTO.row2k)]});
+    S.push({id:'longue', title:'Test 5 km', sub:'Ou une course officielle 5 km ou 10 km', kind:'run', warm:['runq'], tests:[T('s12','run5k','Test 5 km course','temps (mm:ss)',PROTO.run5k)]});
+  } else {
+    var M=MUSCU[b.k], o={week:w, deload:!!b.deload};
+    var qual=ENDU.qual[w], bike=ENDU.bike[w], fac=ENDU.facile[w], erg=ENDU.erg[w], lg=ENDU.longue[w];
+    function mus(id){ var s=M[id]; var ex=prepEx(s.ex,b.i,o);
+      var x={id:id, title:s.title, sub:s.sub, dur:s.dur, kind:'muscu', warm:[s.warm], ex:ex};
+      if(b.deload) x.notes=['Décharge : mêmes séances que S'+b.base+', 2 séries par exercice, charges −10 %, RIR 4. Sprints : 4 × 20 m à 90 %. Plyo : 2 séries.'];
+      return x; }
+    S.push(mus('basA'));
+    S.push({id:'qual', title:'Course qualité', sub:'Matin · Haut A ≥ 6 h après', kind:'run', warm:['runq'], endu:{type:'run', label:qual.label, txt:qual.txt, fr:qual.fr}});
+    S.push(mus('hautA'));
+    S.push({id:'bike', title:'Bike', sub:bike.z2?'Zone 2':'Intervalles', kind:'bike', warm:['bike'], endu:{type:'bike', label:bike.label, txt:bike.txt, fr:bike.fr||0, z2:!!bike.z2}});
+    if(mode==='full') S.push({id:'facile', title:'Course facile', sub:'Matin · avant le Bas B du soir', kind:'run', warm:['easy'], endu:{type:'run', z2:true, label:fac.label, txt:fac.txt}});
+    var bb=mus('basB');
+    if(mode==='5j'){ bb.ex=bb.ex.filter(function(e){return e.short;}); bb.sub='Version courte (A, B, C1–C2)'; bb.notes=(bb.notes||[]).concat(['Version 5 jours : à la suite du Bas A… ou une semaine sur deux.']); }
+    S.push(bb);
+    var hb=mus('hautB'); hb.warm=['muscu','erg']; hb.endu={type:'erg', label:erg.label, txt:erg.txt, fr:erg.fr};
+    S.push(hb);
+    S.push({id:'longue', title:'Sortie longue', sub:'La séance d’endurance prioritaire', kind:'run', warm:['easy'], endu:{type:'run', z2:true, label:lg.label, txt:lg.txt, fr:lg.fr||0}});
+    if(b.deload) S.forEach(function(s){ if(s.endu){ s.notes=(s.notes||[]).concat([DELOAD_ENDU_NOTE]); } });
+  }
+  return S;
+}
+
+/* ---------- logs ---------- */
+function LK(w,sid){ return w+'|'+sid; }
+function getLog(w,sid,create){ var k=LK(w,sid); if(!ST.logs[k] && create) ST.logs[k]={ex:{}, en:{}, note:'', done:false}; return ST.logs[k]; }
+function setPath(obj, path, val){ var p=path.split('.'), o=obj;
+  for(var i=0;i<p.length-1;i++){ var k=p[i], nk=p[i+1]; if(o[k]==null) o[k]= /^\d+$/.test(nk)? [] : {}; o=o[k]; }
+  o[p[p.length-1]]=val; }
+function getPath(obj, path){ var p=path.split('.'), o=obj; for(var i=0;i<p.length;i++){ if(o==null) return undefined; o=o[p[i]]; } return o; }
+
+function exRows(w,exid){ /* cherche le log d'un exercice dans une semaine (toutes séances) */
+  for(var k in ST.logs){ var pp=k.split('|'); if(+pp[0]!==w) continue; var L=ST.logs[k]; if(L.ex && L.ex[exid] && L.ex[exid].r && rowsFilled(L.ex[exid].r)) return L.ex[exid]; }
+  return null; }
+function rowsFilled(r){ return (r||[]).some(function(x){ return x && (x.kg||x.reps||(x.a&&(x.a.kg||x.a.reps))||x.ok||x.sec||x.act); }); }
+function lastPerf(w, exid){ for(var i=w-1;i>=1;i--){ var L=exRows(i,exid); if(L) return {w:i, L:L}; } return null; }
+function maxKg(rows){ var m=null; (rows||[]).forEach(function(r){ if(!r) return; [r, r.a, r.b].forEach(function(x){ if(x){ var v=num(x.kg); if(v!=null && (m==null||v>m)) m=v; } }); }); return m; }
+function perfTxt(rows){ return (rows||[]).filter(Boolean).map(function(r){
+  if(r.a||r.b){ return ['a','b'].map(function(s){ var x=r[s]||{}; return (x.reps||'?')+'×'+(x.kg||'–'); }).join('/'); }
+  if(r.sec) return r.sec+' s'; if(r.act) return (r.kg||'–')+' kg · '+r.act+'+'+(r.m||[]).filter(Boolean).join('+');
+  return (r.reps||'?')+'×'+(r.kg||'–')+(r.rir!=null&&r.rir!==''?' @'+r.rir:''); }).join(' · '); }
+
+function hint(w, ex){
+  var out=[], b=blockOf(w);
+  if(ex.calc==='s8top'){ var L8=exRows(8,'squat'); var v=L8 && L8.r && L8.r[0] && num(L8.r[0].kg);
+    out.push(v? 'Charge de ton top set de S8 : <b class="v">'+kgs(v)+' kg</b>' : 'Charge : celle de ton top set de S8 (pas encore loguée).'); }
+  if(ex.calc==='trapjump'){ var t=num(ST.tests.s1.trap5);
+    out.push(t? '20–30 % de ta charge de 5 reps au trap bar ('+kgs(t)+' kg) : <b class="v">'+kgs(t*0.2)+'–'+kgs(t*0.3)+' kg</b>' : 'Renseigne ton test trap bar (S1) pour calculer 20–30 %.'); }
+  if(ex.deload && b){ var Lb=exRows(b.base, ex.id); var m=Lb && maxKg(Lb.r);
+    if(m) out.push('Décharge : −10 % de S'+b.base+' ('+kgs(m)+' kg) → <b class="v">'+kgs(m*0.9)+' kg</b>'); return out; }
+  if(['sets','uni','topset','reps'].indexOf(ex.log)<0) return out;
+  var lp=lastPerf(w, ex.id);
+  if(ex.log==='topset'){
+    var prevTop = lp && lp.L.r && lp.L.r[0];
+    if(prevTop && num(prevTop.kg) && blockOf(lp.w) && blockOf(lp.w).k==='b2' && !blockOf(lp.w).deload){
+      var tk=num(prevTop.kg), tr=num(prevTop.reps)||0;
+      out.push(tr>5? 'Top set S'+lp.w+' : '+tr+' reps à '+kgs(tk)+' kg, au-dessus de la fourchette → <b class="v">'+kgs(tk+2.5)+'–'+kgs(tk+5)+' kg</b>' : 'Top set S'+lp.w+' : '+(tr||'?')+' reps à '+kgs(tk)+' kg → même charge, ou +2,5 kg si facile');
+    } else { var k5= ex.id==='squat'?'squat5':(ex.id==='dc'?'bench5':null); var v5=k5 && num(ST.tests.s1[k5]);
+      if(v5) out.push('Repère : ta charge de 5 reps de S1 = <b class="v">'+kgs(v5)+' kg</b>'); }
+    if(lp) out.push('<span class="mu">Dernière fois (S'+lp.w+') : '+esc(perfTxt(lp.L.r))+'</span>');
+    return out;
+  }
+  if(!lp) return out;
+  var prevDef = findExDef(lp.w, ex.id), same = prevDef && prevDef.reps===ex.reps && prevDef.log===ex.log;
+  if(same && ex.log!=='reps'){
+    var hi=repsHi(ex.reps), rows=lp.L.r.filter(Boolean), allTop=hi && rows.length && rows.every(function(r){
+      if(r.a||r.b) return ['a','b'].every(function(s){ return (num((r[s]||{}).reps)||0)>=hi; }); return (num(r.reps)||0)>=hi; });
+    var mk=maxKg(rows);
+    if(mk!=null){ out.push(allTop? 'Haut de fourchette atteint en S'+lp.w+' → +2,5 à 5 % : <b class="v">'+kgs(mk*1.025)+'–'+kgs(mk*1.05)+' kg</b>' : 'Même charge qu’en S'+lp.w+' (<b class="v">'+kgs(mk)+' kg</b>), vise plus de reps'); }
+  }
+  out.push('<span class="mu">Dernière fois (S'+lp.w+') : '+esc(perfTxt(lp.L.r))+'</span>');
+  return out;
+}
+function findExDef(w, exid){ var S=getSessions(w); for(var i=0;i<S.length;i++){ var l=(S[i].ex||[]).concat(S[i].ex2||[]); for(var j=0;j<l.length;j++) if(l[j].id===exid) return l[j]; } return null; }
+
+/* ---------- check-up du matin ---------- */
+var CK=[['s','Sommeil'],['e','Énergie'],['h','Humeur'],['c','Courbatures (10 = aucune)']];
+function ckBad(c){ if(!c) return false; var n=0; CK.forEach(function(k){ var v=num(c[k[0]]); if(v!=null&&v<=5) n++; }); return n>=3; }
+function ckAlert(){ var d=new Date(), t=todayKey(d); d.setDate(d.getDate()-1); var y=todayKey(d); d.setDate(d.getDate()-1); var y2=todayKey(d);
+  var C=ST.checkups; if(C[t]) return ckBad(C[t])&&ckBad(C[y]); return ckBad(C[y])&&ckBad(C[y2]); }
+
+/* ===================== TEMPER · INTERFACE ===================== */
+var $app;
+function sideLabels(s){ if(s==='jambe') return ['Jambe droite · faible','Jambe gauche']; if(s==='bras') return ['Bras gauche · faible','Bras droit']; return ['Côté droit','Côté gauche']; }
+function inp(path, val, ph, mode, cls){ return '<input class="in '+(cls||'')+'" data-p="'+path+'" value="'+esc(val==null?'':val)+'" placeholder="'+ph+'" inputmode="'+(mode||'decimal')+'" autocomplete="off">'; }
+function setTrio(base, o, ph){ o=o||{}; return inp(base+'.kg',o.kg,ph||'kg')+inp(base+'.reps',o.reps,'reps','numeric')+inp(base+'.rir',o.rir,'RIR','numeric','sm'); }
+function techOn(ex, i){ if(!ex.tech) return false; if(ex.tech.all) return true; return i===ex.ns-1; }
+
+function rowHTML(ex, i, L, pre){
+  var b='ex.'+ex.id+'.r.'+i, R=(L && L.ex[ex.id] && L.ex[ex.id].r && L.ex[ex.id].r[i])||{}, lab=(pre?pre+' · ':'');
+  var h='';
+  if(ex.log==='sets'||ex.log==='topset'){
+    var tag='S'+(i+1), ph='kg';
+    if(ex.log==='topset'){ tag= i===0?'TOP':'B-O '+i;
+      if(i>0){ var top=L && L.ex[ex.id] && L.ex[ex.id].r && L.ex[ex.id].r[0] && num(L.ex[ex.id].r[0].kg); ph= top? kgs(top*0.9) : '−10 %'; } }
+    h+='<div class="row"><span class="rl">'+lab+tag+'</span>'+setTrio(b,R,ph)+'</div>';
+    if(ex.log==='topset' && i===0) h+='<div class="bo" data-bo="'+ex.id+'">'+boTxt(L,ex)+'</div>';
+    if(techOn(ex,i)){
+      if(ex.tech.type==='drop'){ var dk= num(R.kg) && ex.tech.pct? ' (−'+ex.tech.pct+' % ≈ '+kgs(num(R.kg)*(1-ex.tech.pct/100))+' kg)' : '';
+        for(var d=0; d<2; d++) h+='<div class="row x"><span class="rl">↳ Drop '+(d+1)+(d===0?dk:' (option)')+'</span>'+inp(b+'.d.'+d+'.kg',(R.d&&R.d[d]||{}).kg,'kg')+inp(b+'.d.'+d+'.reps',(R.d&&R.d[d]||{}).reps,'reps','numeric')+'</div>'; }
+      if(ex.tech.type==='restpause'){ for(var p=0;p<2;p++) h+='<div class="row x"><span class="rl">↳ Rest-pause '+(p+1)+' · 15 s</span>'+inp(b+'.rp.'+p,(R.rp||[])[p],'+ reps','numeric')+'</div>'; }
+      if(ex.tech.type==='partials'){ h+='<div class="row x"><span class="rl">↳ Partielles longues</span>'+inp(b+'.part',R.part,'reps','numeric')+'</div>'; }
+    }
+  } else if(ex.log==='uni'){
+    var sl=sideLabels(ex.side);
+    if(ex.side==='cote'){ h+='<div class="row"><span class="rl">'+lab+'S'+(i+1)+' · '+sl[0]+'</span>'+inp(b+'.a.reps',(R.a||{}).reps,'reps','numeric')+inp(b+'.a.kg',(R.a||{}).kg,'kg')+'</div>';
+      h+='<div class="row"><span class="rl">'+sl[1]+'</span>'+inp(b+'.b.reps',(R.b||{}).reps,'reps','numeric')+inp(b+'.b.kg',(R.b||{}).kg,'kg')+'</div>'; }
+    else { h+='<div class="row"><span class="rl">'+lab+'S'+(i+1)+' · '+sl[0]+'</span>'+setTrio(b+'.a',R.a)+'</div>';
+      h+='<div class="row"><span class="rl">'+sl[1]+'</span>'+setTrio(b+'.b',R.b)+'</div>'; }
+  } else if(ex.log==='reps'){
+    h+='<div class="row"><span class="rl">'+lab+'S'+(i+1)+'</span>'+inp(b+'.reps',R.reps,'reps','numeric')+inp(b+'.rir',R.rir,'RIR','numeric','sm')+inp(b+'.kg',R.kg,'lest')+'</div>';
+  } else if(ex.log==='time'){
+    if(ex.side){ var s2=sideLabels(ex.side); h+='<div class="row"><span class="rl">'+lab+'S'+(i+1)+' · '+s2[0]+'</span>'+inp(b+'.sec',R.sec,'s','numeric')+'</div><div class="row"><span class="rl">'+s2[1]+'</span>'+inp(b+'.sec2',R.sec2,'s','numeric')+'</div>'; }
+    else h+='<div class="row"><span class="rl">'+lab+'S'+(i+1)+'</span>'+inp(b+'.sec',R.sec,'s','numeric')+'</div>';
+  } else if(ex.log==='plyo'||ex.log==='sprint'){
+    h+='<label class="row ck"><span class="rl">'+lab+(ex.log==='sprint'?'Sprint ':'Série ')+(i+1)+' · '+esc(ex.reps)+'</span><input type="checkbox" data-p="'+b+'.ok"'+(R.ok?' checked':'')+'><span class="box"></span></label>';
+  } else if(ex.log==='myo'){
+    h+='<div class="row"><span class="rl">'+lab+'Séquence '+(i+1)+'</span>'+inp(b+'.kg',R.kg,'kg')+inp(b+'.act',R.act,'activ.','numeric')+'</div>';
+    h+='<div class="row x"><span class="rl">↳ Mini-séries</span>';
+    for(var m=0;m<5;m++) h+=inp(b+'.m.'+m,(R.m||[])[m],'m'+(m+1),'numeric','xs');
+    h+='</div>';
+  }
+  return h;
+}
+function boTxt(L,ex){ var top=L && L.ex[ex.id] && L.ex[ex.id].r && L.ex[ex.id].r[0] && num(L.ex[ex.id].r[0].kg);
+  return top? 'Back-off à −10 % : <b class="v">'+kgs(top*0.9)+' kg</b>' : 'Back-off : −10 % de ton top set (calculé dès que tu le saisis).'; }
+
+function exHead(w, ex, multi){
+  var pres = (ex.log==='sprint'||ex.log==='plyo')? ex.ns+' × '+ex.reps : (ex.log==='myo'? ex.ns+' séquences · '+ex.reps : (ex.log==='topset'? ex.reps : ex.ns+' × '+ex.reps));
+  var meta=[pres]; if(ex.tempo) meta.push('Tempo '+ex.tempo); if(ex.rest) meta.push('Repos '+ex.rest);
+  var h='<div class="exh"><div class="exn">'+(ex.g&&multi?'<span class="gl">'+ex.g+'</span>':'')+esc(ex.name)+(ex.add?' <span class="badge">AJOUT</span>':'')+(ex.k==='iso'?' <span class="tag">ISO</span>':'')+'</div>';
+  h+='<div class="exm">'+esc(meta.join(' · '))+'</div>';
+  if(ex.cue) h+='<div class="cue">'+esc(ex.cue)+'</div>';
+  var hs=hint(w,ex); if(hs.length) h+='<div class="hint">'+hs.join('<br>')+'</div>';
+  return h+'</div>';
+}
+function groupsOf(list){ var G=[], map={}; list.forEach(function(e){ var k=String(e.g||e.id).replace(/\d+$/,''); if(!map[k]){ map[k]={k:k, ex:[]}; G.push(map[k]); } map[k].ex.push(e); }); return G; }
+function exBlocks(w, list, L){
+  var h=''; groupsOf(list).forEach(function(G){
+    var multi=G.ex.length>1, contrast=G.ex.some(function(e){ return /→/.test(e.rest||''); });
+    h+='<div class="card ex">';
+    if(multi) h+='<div class="ss">'+(contrast?'CONTRASTE ':'SUPERSET ')+G.k+' · '+G.ex.map(function(e){return e.g;}).join(' → ')+(contrast?' · 30 s entre les deux':' · repos après '+G.ex[G.ex.length-1].g)+'</div>';
+    G.ex.forEach(function(e){ h+=exHead(w,e,multi); });
+    var mx=Math.max.apply(null,G.ex.map(function(e){return e.ns;}));
+    h+='<div class="rows">';
+    for(var r=0;r<mx;r++){ G.ex.forEach(function(e){ if(r<e.ns) h+=rowHTML(e,r,L,multi?e.g:''); }); if(multi && r<mx-1) h+='<div class="sep"></div>'; }
+    h+='</div>';
+    h+='<textarea class="nt" data-p="ex.'+G.ex[0].id+'.note" placeholder="Note (ressenti, réglages machine…)">'+esc((L&&L.ex[G.ex[0].id]&&L.ex[G.ex[0].id].note)||'')+'</textarea>';
+    h+='</div>';
+  }); return h;
+}
+function testCard(T){
+  var v=ST.tests[T.set]||{}, D=derived(), h='<div class="card test"><div class="exn">'+esc(T.title)+'</div>';
+  if(T.extra) h+='<div class="cue">'+esc(T.extra)+'</div>';
+  if(T.proto && T.proto.length) h+='<details><summary>Protocole</summary><ol>'+T.proto.map(function(p){return '<li>'+esc(p)+'</li>';}).join('')+'</ol></details>';
+  if(T.key==='ftp'){
+    h+='<div class="row"><span class="rl">Puissance moy. 20 min</span><input class="in" data-t="'+T.set+'.ftpW" value="'+esc(v.ftpW||'')+'" placeholder="W" inputmode="numeric"></div>';
+    h+='<div class="row"><span class="rl">FC moy. 20 min</span><input class="in" data-t="'+T.set+'.ftpHR" value="'+esc(v.ftpHR||'')+'" placeholder="bpm" inputmode="numeric"></div>';
+  } else h+='<div class="row"><span class="rl">Résultat</span><input class="in wide" data-t="'+T.set+'.'+T.key+'" value="'+esc(v[T.key]||'')+'" placeholder="'+esc(T.unit)+'" inputmode="'+(/temps/.test(T.unit)?'text':'decimal')+'"></div>';
+  h+='<div class="hint" data-dv="'+T.set+'.'+T.key+'">'+testDerived(T.set,T.key)+'</div>';
+  return h+'</div>';
+}
+function testDerived(set,key){ var v=ST.tests[set]||{};
+  if(/^(squat5|trap5|bench5)$/.test(key)){ var x=num(v[key]); return x? '1RM estimé ≈ <b class="v">'+kgs(x*1.15)+' kg</b>' : ''; }
+  if(key==='run5k'){ var s=parseTime(v.run5k); return s? 'R5 = <b class="v">'+fmtMS(s/5)+'/km</b>' : 'Format : 22:30'; }
+  if(key==='row2k'){ var r=parseTime(v.row2k); return r? 'R2K = <b class="v">'+fmtMS(r/4,':')+' /500 m</b>' : 'Format : 7:20'; }
+  if(key==='ftp'){ var w=num(v.ftpW), hr=num(v.ftpHR), o=[]; if(w) o.push('FTP = <b class="v">'+Math.round(w*0.95)+' W</b>'); if(hr) o.push('FC seuil = <b class="v">'+Math.round(hr*0.95)+' bpm</b>'); return o.join(' · ')||'Sans capteur : seule la FC moyenne suffit.'; }
+  return ''; }
+
+function enduBlock(s, L){
+  var E=s.endu, en=(L&&L.en)||{}, h='<div class="card en"><div class="enl">'+esc(E.label)+'</div><div class="ent">'+tok(E.txt)+'</div>';
+  if(E.z2 && E.type==='run') h+='<div class="cue">Repère FC zone 2 : 150–160 bpm. Tu dois pouvoir parler en phrases complètes.</div>';
+  var f=[];
+  if(E.type==='run'){ f=[['dur','Durée','min','numeric'],['dist','Distance','km','decimal'],['pace','Allure moy.',"m'ss",'text'],['hr','FC moy.','bpm','numeric'],['rpe','RPE','/10','numeric']]; }
+  if(E.type==='bike'){ f=[['dur','Durée','min','numeric']]; if(ST.settings.sensor) f.push(['w','Watts moy.','W','numeric']); f.push(['hr','FC moy.','bpm','numeric'],['rpe','RPE','/10','numeric']); }
+  if(E.type==='erg'){ f=[['dist','Distance','m','numeric'],['split','Split moy.','m:ss','text'],['hr','FC moy.','bpm','numeric'],['rpe','RPE','/10','numeric']]; }
+  h+='<div class="grid">'+f.map(function(x){ return '<label class="fl"><span>'+x[1]+'</span>'+inp('en.'+x[0],en[x[0]],x[2],x[3])+'</label>'; }).join('')+'</div>';
+  if(E.fr){ var u = E.type==='run'? "allure m'ss" : (E.type==='erg'? 'split m:ss' : (ST.settings.sensor?'W':'FC'));
+    h+='<div class="frs"><div class="mu">Fractions · '+u+'</div><div class="frg">';
+    for(var i=0;i<E.fr;i++) h+='<label class="fr"><span>'+(i+1)+'</span>'+inp('en.fr.'+i,(en.fr||[])[i],'—', E.type==='bike'?'numeric':'text')+'</label>';
+    h+='</div></div>'; }
+  h+='<div class="warn" data-z2>'+z2Warn(s,en)+'</div>';
+  return h+'</div>';
+}
+function z2Warn(s,en){ if(!s.endu || !s.endu.z2 || s.endu.type!=='run') return ''; var hr=num((en||{}).hr); if(hr && hr>160) return '⚠ FC moyenne '+hr+' bpm : trop haut pour une zone 2 (150–160). Ralentis la prochaine fois.'; return ''; }
+
+function warmHTML(keys){ return keys.map(function(k){ var W=WARM[k]; if(!W) return '';
+  return '<details class="card warm"><summary>'+esc(W.t)+(W.d?' <span class="mu">'+esc(W.d)+'</span>':'')+'</summary><ol>'+W.steps.map(function(x){return '<li>'+tok(esc(x))+'</li>';}).join('')+'</ol>'+(W.note?'<div class="cue">'+esc(W.note)+'</div>':'')+'</details>'; }).join(''); }
+
+/* ---------- vues ---------- */
+function topbar(title, back){ return '<div class="tb">'+(back?'<button class="bk" data-act="back">‹</button>':'')+'<h1>'+title+'</h1><span class="ph">S'+ST.settings.week+'/12</span></div>'; }
+function nav(){ var t=[['week','Semaine'],['tests','Tests & zones'],['check','Check-up'],['method','Méthode']];
+  return '<nav class="nv">'+t.map(function(x){ return '<button data-nav="'+x[0]+'" class="'+(VIEW.name===x[0]||(VIEW.name==='session'&&x[0]==='week')?'on':'')+'">'+x[1]+'</button>'; }).join('')+'</nav>'; }
+
+function sessionStats(w,s){ var L=getLog(w,s.id), tot=0, done=0;
+  (s.ex||[]).concat(s.ex2||[]).forEach(function(e){ tot+=e.ns; var r=(L&&L.ex[e.id]&&L.ex[e.id].r)||[]; for(var i=0;i<e.ns;i++) if(r[i] && rowsFilled([r[i]])) done++; });
+  return {tot:tot, done:done, finished:!!(L&&L.done)}; }
+
+function renderWeek(){
+  var w=ST.settings.week, S=getSessions(w), b=blockOf(w);
+  var h=topbar('TEMPER')+'<div class="ct">';
+  h+='<div class="wk">'; for(var i=1;i<=12;i++) h+='<button data-week="'+i+'" class="'+(i===w?'on':'')+(blockOf(i)&&blockOf(i).deload?' dl':'')+'">S'+i+'</button>'; h+='</div>';
+  h+='<div class="hero"><div class="hk">Semaine '+w+'</div><h2>'+esc(phaseName(w))+'</h2><div class="hr">'+esc(rirLabel(w))+'</div>';
+  if(b && !b.deload) h+='<p>'+esc(BLOCKS[b.k].obj)+'</p>';
+  if(b && b.deload) h+='<p>Force, masse et endurance se construisent pendant la récupération. Après 3 semaines de charge, une semaine allégée fait retomber la fatigue sans perdre d’acquis.</p>';
+  if(w===1) h+='<p>Les tests fixent tes charges de départ et deviennent ta référence. Saisis chaque résultat : toutes les allures, puissances et splits du programme se calculent automatiquement.</p>';
+  if(w===12) h+='<p>Volume −50 %, intensité conservée : la fatigue disparaît, les adaptations restent. Tu arrives frais sur tous les tests.</p>';
+  h+='</div>';
+  if(ckAlert()) h+='<div class="alert">Check-up : 3 indicateurs sur 4 à 5 ou moins deux jours de suite. Les séances intenses du jour passent en zone 2 ou en technique légère.</div>';
+  S.forEach(function(s){ var st=sessionStats(w,s), sub=s.endu? s.endu.label : s.sub;
+    h+='<button class="sc'+(st.finished?' fin':'')+'" data-open="'+s.id+'"><div><div class="sct">'+esc(s.title)+'</div><div class="scs">'+esc(sub)+'</div></div><div class="scr">'+(st.finished?'✓':(st.tot? st.done+'/'+st.tot : '›'))+'</div></button>'; });
+  if(b && !b.deload) h+='<details class="card"><summary>Les clés du bloc</summary><ul>'+BLOCKS[b.k].keys.map(function(k){return '<li>'+esc(k)+'</li>';}).join('')+'</ul></details>';
+  h+='<div class="mode">Version : <b>'+(ST.settings.mode==='full'?'complète':'5 jours')+'</b> · Vélo : <b>'+(ST.settings.sensor?'avec capteur (watts)':'sans capteur (FC)')+'</b> <span class="mu">— modifiable dans Tests & zones</span></div>';
+  h+='</div>'+nav(); return h;
+}
+function renderSession(){
+  var w=ST.settings.week, s=getSessions(w).filter(function(x){return x.id===VIEW.sid;})[0];
+  if(!s){ VIEW.name='week'; return renderWeek(); }
+  var L=getLog(w,s.id,true);
+  var h=topbar(esc(s.title),true)+'<div class="ct"><div class="hero sm"><div class="hk">S'+w+' · '+esc(phaseName(w))+'</div><h2>'+esc(s.title)+'</h2><div class="hr">'+esc(s.sub||'')+(s.dur?' · '+esc(s.dur):'')+'</div>'+(s.kind==='muscu'?'<div class="hr">'+esc(rirLabel(w))+' <span class="mu">(poly · iso)</span></div>':'')+'</div>';
+  if(ckAlert()) h+='<div class="alert">Check-up défavorable deux jours de suite : passe les parties intenses en zone 2 ou en technique légère.</div>';
+  (s.notes||[]).forEach(function(n){ h+='<div class="note">'+esc(n)+'</div>'; });
+  h+=warmHTML(s.warm||[]);
+  (s.tests||[]).forEach(function(T){ h+=testCard(T); });
+  if(s.exnote) h+='<div class="note">'+esc(s.exnote)+'</div>';
+  if(s.ex && s.ex.length) h+=exBlocks(w,s.ex,L);
+  (s.tests2||[]).forEach(function(T){ h+=testCard(T); });
+  if(s.ex2note) h+='<div class="note">'+esc(s.ex2note)+'</div>';
+  if(s.ex2 && s.ex2.length) h+=exBlocks(w,s.ex2,L);
+  if(s.endu) h+=enduBlock(s,L);
+  (s.testsAfter||[]).forEach(function(T){ h+=testCard(T); });
+  h+='<textarea class="nt big" data-p="note" placeholder="Note de séance (contexte, sensations, salle…)">'+esc(L.note||'')+'</textarea>';
+  h+='<button class="sb" data-act="report">Copier le rapport · « Analyse ma séance »</button>';
+  h+='<button class="sb alt" data-act="done">'+(L.done?'✓ Séance terminée — rouvrir':'Marquer la séance terminée')+'</button>';
+  h+='<div class="toast" id="toast"></div></div>'+nav(); return h;
+}
+function renderTests(){
+  var t1=ST.tests.s1, t2=ST.tests.s12, D=derived();
+  var rows=[['squat5','squatReps','Squat','kg (5 reps)','reps'],['trap5','trapReps','Soulevé trap bar','kg (5 reps)','reps'],['bench5','benchReps','Développé couché','kg (5 reps)','reps'],
+    ['tractions','tractions','Tractions max','reps','reps'],['broad','broad','Saut en longueur','m','m'],['ftpW','ftpW','FTP · puissance moy. 20 min','W','W'],['ftpHR','ftpHR','FTP · FC moy. 20 min','bpm','bpm'],
+    ['row2k','row2k','2 000 m ergomètre','m:ss','m:ss'],['run5k','run5k','5 km','mm:ss','mm:ss'],['poids','poids','Poids','kg','kg'],['taille','taille','Tour de taille','cm','cm'],['bras','bras','Tour de bras','cm','cm']];
+  var h=topbar('Tests & zones')+'<div class="ct">';
+  h+='<div class="card"><div class="exn">Réglages</div><label class="sw"><input type="checkbox" data-set="sensor"'+(ST.settings.sensor?' checked':'')+'><span></span>Vélo avec capteur de puissance (watts)</label>';
+  h+='<label class="sw"><input type="checkbox" data-set="mode"'+(ST.settings.mode==='5j'?' checked':'')+'><span></span>Version 5 jours (sans course facile, Bas B court)</label></div>';
+  h+='<div class="card"><div class="exn">Bilan S1 → S12</div><div class="bt"><div class="bh"><span></span><span>S1</span><span>S12</span><span>Écart</span></div>';
+  rows.forEach(function(r){ var a=t1[r[0]], c=t2[r[1]], d='';
+    if(/Reps$/.test(r[1])){ var n2=num(c); d= n2!=null? (n2-5>=0?'+':'')+(n2-5)+' reps' : ''; }
+    else if(r[0]==='row2k'||r[0]==='run5k'){ var x=parseTime(a), y=parseTime(c); if(x&&y) d=(y<=x?'−':'+')+fmtMS(Math.abs(y-x)); }
+    else { var p=num(a), q=num(c); if(p!=null&&q!=null) d=((q-p)>=0?'+':'')+String(Math.round((q-p)*100)/100).replace('.',','); }
+    h+='<div class="br"><span>'+r[2]+'</span><input class="in" data-t="s1.'+r[0]+'" value="'+esc(a||'')+'" placeholder="'+r[3]+'"><input class="in" data-t="s12.'+r[1]+'" value="'+esc(c||'')+'" placeholder="'+r[4]+'"><span class="v">'+d+'</span></div>'; });
+  h+='</div><div class="mu">Squat, trap bar et développé couché en S12 : max de reps avec ta charge de 5 reps de S1 (référence : 5).</div></div>';
+  h+='<div class="card"><div class="exn">Tes repères</div><div class="kv">';
+  h+='<div>R5</div><b class="v">'+(D.R5?fmtMS(D.R5)+'/km':'—')+'</b><div>R2K</div><b class="v">'+(D.R2K?fmtMS(D.R2K,':')+' /500 m':'—')+'</b>';
+  h+='<div>FTP</div><b class="v">'+(D.FTP?Math.round(D.FTP)+' W':'—')+'</b><div>FC seuil</div><b class="v">'+(D.FCS?Math.round(D.FCS)+' bpm':'—')+'</b>';
+  [['squat5','Squat'],['trap5','Trap bar'],['bench5','Développé couché']].forEach(function(k){ h+='<div>1RM estimé · '+k[1]+'</div><b class="v">'+(D[k[0]+'_1rm']?kgs(D[k[0]+'_1rm'])+' kg':'—')+'</b>'; });
+  h+='</div></div>';
+  var Z=[['Zone 2',75,105,'Endurance'],['Allure semi',25,35,''],['Seuil / tempo',20,30,''],['Allure 10 km',10,15,''],['VO2max',-5,5,''],['Vitesse',-12,-8,'']];
+  h+='<div class="card"><div class="exn">Zones course · sur ton R5</div><div class="kv">'+Z.map(function(z){ return '<div>'+z[0]+'</div><b>'+tok('[[P:'+z[1]+':'+z[2]+']]')+'</b>'; }).join('')+'</div><div class="mu">Repère FC zone 2 : 150–160 bpm.</div></div>';
+  var B=[['Z1 · Récup',45,55],['Z2 · Endurance',56,75],['Sweet spot / FTP',88,95],['Seuil',95,105],['VO2max',106,120]];
+  h+='<div class="card"><div class="exn">Zones vélo · '+(ST.settings.sensor?'watts':'FC (sans capteur)')+'</div><div class="kv">'+B.map(function(z){ return '<div>'+z[0]+'</div><b>'+tok('[[F:'+z[1]+':'+z[2]+']]')+'</b>'; }).join('')+'</div><div class="mu">Sans cardio ni watts : Z2 = tu parles en phrases, FTP = quelques mots, VO2 = impossible de parler.</div></div>';
+  var G=[['Aérobie',12,16],['Seuil',6,10],['Sprint',-6,-3]];
+  h+='<div class="card"><div class="exn">Zones ergomètre · sur ton R2K</div><div class="kv">'+G.map(function(z){ return '<div>'+z[0]+'</div><b>'+tok('[[S:'+z[1]+':'+z[2]+']]')+'</b>'; }).join('')+'</div></div>';
+  h+='</div>'+nav(); return h;
+}
+function renderCheck(){
+  var t=todayKey(), c=ST.checkups[t]||{};
+  var h=topbar('Check-up du matin')+'<div class="ct"><div class="card"><div class="exn">Aujourd’hui · '+t.split('-').reverse().join('/')+'</div><div class="mu">Note sur 10 (10 = excellent).</div>';
+  CK.forEach(function(k){ var v=c[k[0]]||''; h+='<div class="ckr"><span>'+k[1]+'</span><div class="pick">'; for(var i=1;i<=10;i++) h+='<button data-ck="'+k[0]+'" data-v="'+i+'" class="'+(+v===i?'on':'')+(i<=5?' lo':'')+'">'+i+'</button>'; h+='</div></div>'; });
+  h+='</div>';
+  if(ckAlert()) h+='<div class="alert">3 indicateurs sur 4 à 5 ou moins deux jours de suite : les séances intenses du jour passent en zone 2 ou en technique légère.</div>';
+  h+='<div class="card"><div class="exn">Règle</div><p class="mu">Si 3 indicateurs sur 4 sont ≤ 5 deux jours de suite : les séances intenses du jour passent en zone 2 ou en technique légère. Un hybride progresse tant que la fatigue reste sous contrôle.</p></div>';
+  var keys=Object.keys(ST.checkups).sort().reverse().slice(0,21);
+  if(keys.length){ h+='<div class="card"><div class="exn">Historique</div>'; keys.forEach(function(k){ var x=ST.checkups[k];
+    h+='<div class="hist'+(ckBad(x)?' bad':'')+'"><span>'+k.split('-').reverse().slice(0,2).join('/')+'</span>'+CK.map(function(q){return '<span>'+q[1].split(' ')[0].slice(0,4)+' '+(x[q[0]]||'–')+'</span>';}).join('')+'</div>'; }); h+='</div>'; }
+  h+='</div>'+nav(); return h;
+}
+function renderMethod(){
+  var h=topbar('Méthode')+'<div class="ct">';
+  h+='<div class="hero"><h2>HYBRID 2.0</h2><p>L’athlète hybride : fort, puissant, rapide, endurant, musclé et affûté, sans aucun point faible. 12 semaines fondées sur la science de l’entraînement concurrent.</p><p class="mu">« Fort sans être lent. Endurant sans être fragile. Musclé sans être lourd. »</p></div>';
+  h+='<details class="card" open><summary>Les 7 règles du programme</summary>'+RULES.map(function(r){return '<div class="rule"><b>'+esc(r[0])+'</b><p>'+esc(r[1])+'</p></div>';}).join('')+'</details>';
+  h+='<details class="card"><summary>Organisation de la semaine</summary><ol>'+ORDER.map(function(o){return '<li><b>'+esc(o[0])+'</b><br><span class="mu">'+esc(o[1])+'</span></li>';}).join('')+'</ol><p class="mu">≈ 8 h à 9 h par semaine : 4 séances de muscu de 45–70 min, 3 sorties de course, 1 vélo et 1 bloc d’ergomètre.</p></details>';
+  h+='<details class="card"><summary>Version 5 jours · si tu es fatigué</summary><p><b>Version 5 jours (≈ 6 h 30)</b> : garde Bas A, Course qualité, Haut A, Bike, Haut B + Engine, Sortie longue. Supprime la course facile et fais le Bas B en version courte (A, B, C1–C2) à la suite du Bas A… ou alterne une semaine sur deux.</p><p><b>Si tu es fatigué</b>, on retire dans cet ordre : 1) la course facile, 2) l’Engine, 3) le Bas B (en version courte). On ne retire jamais le Bas A, la course qualité et la sortie longue.</p></details>';
+  h+='<details class="card"><summary>Lire les séances</summary><ul><li>RIR = répétitions gardées en réserve. « RIR 2 · 1 » = RIR 2 sur les polyarticulaires, RIR 1 sur les isolations.</li><li>Tempo 3-1-1-0 = 3 s de descente, 1 s de pause en bas, montée rapide, pas de pause en haut. X = explosif.</li><li>A1 / A2 = exercices enchaînés en superset (muscles différents). Sprints, sauts et contrastes : récupération complète obligatoire, en marchant.</li><li>Double progression : quand toutes les séries atteignent le haut de la fourchette au RIR indiqué → +2,5 à 5 %.</li><li>Unilatéral : côté faible en premier (jambe droite, bras gauche). Le côté fort ne fait pas plus de reps.</li></ul></details>';
+  h+='<details class="card"><summary>Sprints et sauts · sécurité</summary><ul><li>Toujours après 15 min d’échauffement et des éducatifs. Surface sèche, chaussures de course.</li><li>Récupération complète entre les répétitions (90 s à 3 min en marchant) : on entraîne la vitesse, pas le cardio.</li><li>Le Nordic curl du Bas B protège tes ischios : il réduit d’environ la moitié le risque de blessure (van Dyk 2019).</li><li>Moins de 60 contacts au sol par séance de plyométrie en bloc 1, jusqu’à 80–100 en bloc 3.</li></ul></details>';
+  h+='<details class="card"><summary>Les 12 semaines</summary><div class="ov">'+[['S1','Tests','Charges de 5 reps, sauts','5 km, FTP, 2 000 m'],['S2–S4','Base & hypertrophie','6–15 reps, box jumps, accélérations 20 m','Seuil, zone 2, vélo Z2, erg aérobie'],['S5','Décharge','2 séries, RIR 4','−30 à −40 %'],['S6–S8','Force & VO2max','Top sets 4–6 reps, drop jumps, sprints lancés','VO2max course, FTP vélo, seuil erg'],['S9','Décharge','2 séries, RIR 4','−30 à −40 %'],['S10–S11','Puissance & définition','Contrastes lourd + saut, densité, myo-reps','Allure 10 km, VO2 vélo, sprints erg, allure semi'],['S12','Affûtage & tests','Volume −50 %, retests de force','Retests 5 km, FTP, 2 000 m']].map(function(r){return '<div class="ovr"><b>'+r[0]+'</b><span>'+r[1]+'</span><span class="mu">'+r[2]+'</span><span class="mu">'+r[3]+'</span></div>';}).join('')+'</div></details>';
+  h+='<details class="card"><summary>Nutrition & récupération</summary><ul><li><b>Performance + muscle</b> : maintien à +5 % (recommandé en blocs 1 et 2).</li><li><b>Définition</b> : maintien −10 à −15 % (≈ −250 à −400 kcal), −0,5 % du poids par semaine au maximum. Idéal en bloc 3.</li><li><b>Protéines</b> : 1,8 à 2,2 g/kg/jour (jusqu’à 2,4 g/kg en définition). 4 repas de 0,4 g/kg, dont un après chaque séance de muscu.</li><li><b>Glucides périodisés</b> : 3–4 g/kg les jours légers, 5–7 g/kg les jours doubles et le jour de la sortie longue. Sortie longue > 75 min : 30–60 g/h.</li><li><b>Entre deux séances</b> : un vrai repas (glucides + protéines) entre la course du matin et la muscu du soir.</li><li><b>Compléments</b> : créatine 3–5 g/jour ; caféine 3 mg/kg avant les tests et les séances clés (si tolérée).</li><li><b>Sommeil</b> : 7 à 9 h, non négociable avec 9 séances par semaine.</li></ul></details>';
+  h+='<div class="card"><div class="exn">Sauvegarde</div><p class="mu">Les données restent sur ce téléphone. Exporte une sauvegarde de temps en temps.</p><button class="sb alt" data-act="export">Exporter la sauvegarde (copie)</button><textarea class="nt" id="imp" placeholder="Colle ici une sauvegarde pour la restaurer"></textarea><button class="sb alt" data-act="import">Importer la sauvegarde</button></div>';
+  h+='</div>'+nav(); return h;
+}
+
+/* ---------- rapport ---------- */
+function buildReport(){
+  var w=ST.settings.week, s=getSessions(w).filter(function(x){return x.id===VIEW.sid;})[0], L=getLog(w,s.id,true), d=new Date();
+  var line='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━';
+  var o=[line,'◆ RAPPORT — TEMPER',line,'',d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),'Semaine '+w+'/12 · '+s.title,'Phase : '+phaseName(w)+(s.kind==='muscu'?' · '+rirLabel(w):''),''];
+  var c=ST.checkups[todayKey()]; if(c) o.push('Check-up : sommeil '+(c.s||'–')+' · énergie '+(c.e||'–')+' · humeur '+(c.h||'–')+' · courbatures '+(c.c||'–'),'');
+  var tests=(s.tests||[]).concat(s.tests2||[],s.testsAfter||[]);
+  if(tests.length){ o.push('──── TESTS ────'); tests.forEach(function(T){ var v=ST.tests[T.set]||{};
+    if(T.key==='ftp') o.push('▸ '+T.title+' : '+(v.ftpW||'–')+' W · FC '+(v.ftpHR||'–')+' bpm'); else o.push('▸ '+T.title+' : '+(v[T.key]||'–')+' '+(/temps/.test(T.unit)?'':T.unit)); }); o.push(''); }
+  var all=(s.ex||[]).concat(s.ex2||[]), tot=0, done=0;
+  if(all.length){ o.push('──── EXERCICES ────');
+    all.forEach(function(e){ var X=L.ex[e.id]||{}, r=X.r||[]; tot+=e.ns;
+      o.push('','▸ '+(e.g?e.g+' · ':'')+e.name+(e.add?' (ajout)':''));
+      o.push('  Prescription : '+(e.log==='topset'?e.reps:e.ns+' × '+e.reps)+(e.tempo?' · tempo '+e.tempo:'')+(e.rest?' · repos '+e.rest:''));
+      for(var i=0;i<e.ns;i++){ var R=r[i]||{}, t='';
+        if(e.log==='uni'){ var sl=sideLabels(e.side); t=sl[0].split(' ·')[0]+' '+(R.a&&R.a.reps||'?')+'r × '+(R.a&&R.a.kg||'–')+'kg'+(R.a&&R.a.rir?' RIR '+R.a.rir:'')+' | '+sl[1]+' '+(R.b&&R.b.reps||'?')+'r × '+(R.b&&R.b.kg||'–')+'kg'+(R.b&&R.b.rir?' RIR '+R.b.rir:''); }
+        else if(e.log==='plyo'||e.log==='sprint') t=R.ok?'fait':'⬜';
+        else if(e.log==='time') t=(R.sec||'?')+' s'+(e.side?' / '+(R.sec2||'?')+' s':'');
+        else if(e.log==='myo') t=(R.kg||'–')+'kg · activation '+(R.act||'?')+' + mini-séries '+((R.m||[]).filter(Boolean).join('-')||'?');
+        else t=(R.reps||'?')+'r × '+(R.kg||'–')+(e.log==='reps'?'':'kg')+(R.rir?' · RIR '+R.rir:'');
+        if(R.d) R.d.forEach(function(x,j){ if(x&&(x.kg||x.reps)) t+=' → drop '+(j+1)+' : '+(x.reps||'?')+'r × '+(x.kg||'–')+'kg'; });
+        if(R.rp) t+=' → rest-pause : +'+R.rp.filter(Boolean).join(' +');
+        if(R.part) t+=' → partielles : '+R.part;
+        if(rowsFilled([R])) done++;
+        o.push('  '+(e.log==='topset'?(i===0?'TOP':'B-O'+i):'S'+(i+1))+' : '+t); }
+      if(X.note) o.push('  📝 '+X.note); }); o.push(''); }
+  if(s.endu){ var E=L.en||{}; o.push('──── ENDURANCE ────','▸ '+s.endu.label,'  Prescription : '+tok(s.endu.txt).replace(/<[^>]+>/g,''));
+    o.push('  Durée '+(E.dur||'–')+' min · distance '+(E.dist||'–')+' · allure/split '+(E.pace||E.split||'–')+(E.w?' · '+E.w+' W':'')+' · FC moy '+(E.hr||'–')+' · RPE '+(E.rpe||'–'));
+    if(E.fr && E.fr.filter(Boolean).length) o.push('  Fractions : '+E.fr.filter(Boolean).join(' · ')); o.push(''); }
+  if(L.note) o.push('📝 Séance : '+L.note,'');
+  if(tot) o.push('──── STATS ────','','Séries loguées : '+done+'/'+tot+' ('+Math.round(done/tot*100)+'%)','');
+  o.push(line,'Colle dans Claude : "Analyse ma séance"',line);
+  return o.join('\n');
+}
+
+/* ---------- rendu & événements ---------- */
+function render(){
+  var h = VIEW.name==='session'? renderSession() : VIEW.name==='tests'? renderTests() : VIEW.name==='check'? renderCheck() : VIEW.name==='method'? renderMethod() : renderWeek();
+  $app.innerHTML=h;
+}
+function toast(msg){ var t=document.getElementById('toast'); if(!t) return; t.textContent=msg; t.classList.add('on'); setTimeout(function(){t.classList.remove('on');},1800); }
+function copy(txt){ if(navigator.clipboard && navigator.clipboard.writeText){ return navigator.clipboard.writeText(txt).then(function(){return true;},function(){return fallbackCopy(txt);}); } return Promise.resolve(fallbackCopy(txt)); }
+function fallbackCopy(txt){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); var ok=false; try{ ok=document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); return ok; }
+
+function onInput(e){
+  var el=e.target, w=ST.settings.week;
+  if(el.dataset.p && VIEW.name==='session'){
+    var L=getLog(w,VIEW.sid,true), v= el.type==='checkbox'? el.checked : el.value;
+    setPath(L, el.dataset.p, v); LS.set('logs',ST.logs);
+    var m=el.dataset.p.match(/^ex\.([^.]+)\.r\.0\.kg$/);
+    if(m){ var bo=document.querySelector('[data-bo="'+m[1]+'"]'); if(bo){ var s=getSessions(w).filter(function(x){return x.id===VIEW.sid;})[0];
+        var ex=(s.ex||[]).filter(function(x){return x.id===m[1];})[0]; if(ex){ bo.innerHTML=boTxt(L,ex);
+          var t=num(v); document.querySelectorAll('[data-p^="ex.'+m[1]+'.r."][data-p$=".kg"]').forEach(function(i2){ if(!/\.r\.0\.kg$/.test(i2.dataset.p) && !/\.d\./.test(i2.dataset.p)) i2.placeholder= t? kgs(t*0.9) : '−10 %'; }); } } }
+    if(el.dataset.p==='en.hr'){ var s2=getSessions(w).filter(function(x){return x.id===VIEW.sid;})[0], wz=document.querySelector('[data-z2]'); if(wz) wz.textContent=z2Warn(s2,L.en); }
+  }
+  if(el.dataset.t){ var p=el.dataset.t.split('.'); ST.tests[p[0]][p[1]]=el.value; LS.set('tests',ST.tests);
+    var key=p[1]==='ftpW'||p[1]==='ftpHR'?'ftp':p[1]; var dv=document.querySelector('[data-dv="'+p[0]+'.'+key+'"]'); if(dv) dv.innerHTML=testDerived(p[0],key); }
+}
+function onClick(e){
+  var t=e.target.closest('button,[data-set]'); if(!t) return;
+  if(t.dataset.nav){ VIEW={name:t.dataset.nav}; render(); window.scrollTo(0,0); return; }
+  if(t.dataset.week){ ST.settings.week=+t.dataset.week; LS.set('settings',ST.settings); render(); return; }
+  if(t.dataset.open){ VIEW={name:'session', sid:t.dataset.open}; render(); window.scrollTo(0,0); return; }
+  if(t.dataset.ck){ var k=todayKey(); ST.checkups[k]=ST.checkups[k]||{}; ST.checkups[k][t.dataset.ck]=+t.dataset.v; LS.set('checkups',ST.checkups); render(); return; }
+  var a=t.dataset.act;
+  if(a==='back'){ VIEW={name:'week'}; render(); window.scrollTo(0,0); return; }
+  if(a==='done'){ var L=getLog(ST.settings.week,VIEW.sid,true); L.done=!L.done; L.date=todayKey(); LS.set('logs',ST.logs); render(); return; }
+  if(a==='report'){ copy(buildReport()).then(function(ok){ toast(ok?'Rapport copié — colle-le dans Claude':'Copie impossible'); }); return; }
+  if(a==='export'){ copy(JSON.stringify({v:1, settings:ST.settings, tests:ST.tests, logs:ST.logs, checkups:ST.checkups})).then(function(ok){ alertBox(ok?'Sauvegarde copiée. Colle-la dans une note ou un mail.':'Copie impossible.'); }); return; }
+  if(a==='import'){ try{ var d=JSON.parse(document.getElementById('imp').value); if(!d.logs) throw 0; ST.settings=d.settings||ST.settings; ST.tests=d.tests||ST.tests; ST.logs=d.logs; ST.checkups=d.checkups||{}; saveAll(); render(); alertBox('Sauvegarde restaurée.'); }catch(err){ alertBox('Sauvegarde invalide.'); } return; }
+}
+function alertBox(m){ var d=document.createElement('div'); d.className='flash'; d.textContent=m; document.body.appendChild(d); setTimeout(function(){ d.remove(); },2200); }
+function onChange(e){ var el=e.target;
+  if(el.dataset.set==='sensor'){ ST.settings.sensor=el.checked; LS.set('settings',ST.settings); render(); }
+  else if(el.dataset.set==='mode'){ ST.settings.mode=el.checked?'5j':'full'; LS.set('settings',ST.settings); render(); }
+  else if(el.type==='checkbox' && el.dataset.p) onInput(e); }
+
+document.addEventListener('DOMContentLoaded', function(){
+  $app=document.getElementById('app'); render();
+  $app.addEventListener('input', function(e){ if(e.target.type!=='checkbox') onInput(e); });
+  $app.addEventListener('change', onChange);
+  $app.addEventListener('click', onClick);
+});
+
+</script></body></html>
